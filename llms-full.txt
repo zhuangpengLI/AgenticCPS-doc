@@ -1,0 +1,49 @@
+# AgenticCPS Full Technical & Business Context (llms-full.txt)
+
+## 1. 项目概览与版本基线
+- 名称：AgenticCPS
+- 开源协议：GNU AGPL-3.0
+- 源码仓库：GitHub (https://github.com/zhuangpengLI/AgenticCPS) / Gitee (https://gitee.com/zhuangpengli/AgenticCPS) / GitCode (https://gitcode.com/lizhuangpeng/AgenticCPS)
+- 在线沙箱演示：管理后台 http://106.75.236.70/index ；移动端 H5 http://106.75.236.70/h5/
+- 后端技术栈：Java 25 + Spring Boot 4.1.2 + Spring AI 2.0.1 + MyBatis Plus 3.5.18.1 + Redisson 4.8.0 + MySQL 8 + Quartz（应用入口 `qiji-server`，端口 `48080`）
+- 前端技术栈：
+  - `frontend/admin-vue3`：Vue 3.5.41 + Vite 8.2.1 + Element Plus 2.14.4 + TypeScript 6.0.3 + Pinia 4.0.2
+  - `frontend/admin-uniapp`：UniApp 3 / unibest 移动管理端
+  - `frontend/mall-uniapp`：UniApp / Vue 3.5 会员返利商城与 AI 导购端
+
+## 2. 8 大原生平台与 5 大聚合供应商矩阵
+### 原生支持平台（8 大平台）
+1. 淘宝联盟 (`taobao`)：官方 TOP OpenAPI；聚合支持大淘客 / 好单库 / 订单侠。归因依赖 `relationId` + 渠道专属 PID (`orderScene=2`) 或 `specialId` + 会员专属 PID (`orderScene=3`)。
+2. 京东联盟 (`jd`)：官方 JOS SDK（三模式转链、京粉、官方活动、明细行+礼金订单、远程 PID）；聚合支持大淘客 / 好单库 / 订单侠。
+3. 拼多多联盟 (`pdd`)：官方多多客 DDK（需营业执照与保证金）；聚合支持大淘客 / 好单库 / 订单侠（免保证金跑通）。
+4. 唯品会联盟 (`vip`)：官方 VOP SDK 2.0（免软著免保证金）；聚合支持好单库 / 订单侠。
+5. 抖音联盟 (`douyin`)：官方巨量百应/抖客（企业+软著+ICP 高门槛）；聚合支持穿山甲电商联盟 (`csj`，支持检索/高佣转链/28733 协议订单，搜索转链需流量达标，未达标报 `100011`)。
+6. 美团联盟 (`meituan`)：官方 Shepherd Gateway（企业资质）；聚合支持聚推客 / 好单库活动。
+7. 淘宝闪购 (`eleme`)：官方 TOP OpenAPI；聚合支持好单库（转链/订单/连接测试，不含常规商品库搜索）。
+8. 滴滴出行 (`didi`)：内置仓内加固 `qiji-module-cps-sdk-dunion`（支持活动推广、H5/小程序路径/海报与订单同步；不支持通用商品搜索，全平台搜索自动跳过）。
+
+注：`miaoyouquan`（喵有卷）与 `shihuizhu`（实惠猪）仅在枚举中预留，暂未实现客户端；同程旅行通过聚推客 (`jutuike`, `platformCode=union`) 活动通道聚合覆盖。
+
+## 3. 6 级返利优先级与资金安全基线
+- 返利优先级：会员指定平台 → 会员全平台 → 会员等级指定平台 → 会员等级全平台 → 平台默认 → 全局默认。
+- 订单状态流：`placed → paid → received → settled → credited`（收货后含 `refunded` / `invalid` 维权分支）。
+- 金额以分（整数）存储；所有资产变动统一经 `CpsRebateAssetService` 写入不可变台账 `cps_rebate_asset_ledger`。
+- 营销快照（商品主档、价格趋势、选品快照）仅用于推荐与导购展示，不驱动佣金结算。
+- 未验证归因映射的订单仅落库对账或走人工订单申领，不自动变更会员资产。
+- 返利兑换 AI Token（AgenticTokenHub）仅允许 `AVAILABLE` 余额：创建兑换单 → 本地冻结 → OpenAPI 6 请求头提交 → 成功确认扣减 / 明确失败自动解冻 / 超时保持 `PROCESSING` 补偿对账。
+
+## 4. 25 个 CPS/CPX MCP Tools 与 AI 安全边界
+- 端点：Spring AI 2.0.1 MCP Server（`cps-mcp-server`），默认 SSE 端点 `/sse`，消息端点 `/mcp/message`。
+- 工具列表（25 个）：
+  - 商品搜索与深度分析：`cps_search_goods`、`cps_find_resonance_goods`、`cps_find_alternatives`、`cps_analyze_goods_detail`、`cps_compare_prices`
+  - 选品与决策建议：`cps_recommend_by_scene`、`cps_list_selection_themes`、`cps_recommend_from_selection_theme`、`cps_purchase_decision`、`cps_promotion_strategy_advice`
+  - 推广转链：`cps_generate_link`
+  - 订单、画像与返利查询：`cps_query_orders`、`cps_get_rebate_summary`、`cps_explain_rebate`、`cps_analyze_order_profile`、`cps_analyze_order_trend`
+  - 资产与生态兑换：`cps_get_rebate_balance`、`cps_query_exchange_status`、`cps_create_token_exchange`（`ASSET_WRITE`，禁止绑定至普通 AI 对话角色）
+  - CPX 任务与内容：`cpx_list_tasks`、`cpx_get_task_detail`、`cpx_generate_tracking_link`、`cpx_query_conversions`、`cpx_recommend_tasks_by_scene`、`cpx_search_articles`
+- 安全铁律：AI 对话零资产变更（资产域严格只读）；严禁信任请求体或模型入参中的 `memberId`/`userId`/`tenantId`/`allowMutation`（触发 `UNTRUSTED_IDENTITY`）；服务间 OpenAPI 统一校验 `X-App-Id`、`X-Tenant-Id`、`X-Timestamp`、`X-Nonce`、`X-Signature`、`X-Idempotency-Key`。
+
+## 5. 生态边界
+- AgenticCPS：CPS 联盟适配、商品推荐、订单归因、返利结算、资金冻结扣减与 CPS MCP Tools。
+- AgenticTokenHub：多模型路由网关、Token 主账本、套餐计费与返利兑换入账。
+- AgenticAIoT：设备接入、时序监控、规则告警与触发场景化商品采购推荐。

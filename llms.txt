@@ -1,0 +1,30 @@
+# AgenticCPS: 面向一人公司与小团队的 AI 原生 CPS 联盟返利与智能导购平台
+
+> AgenticCPS 是一款基于 Java 25 + Spring Boot 4.1.2 + Spring AI 2.0.1 + Vue 3.5 + UniApp 构建的开源 CPS 联盟返利与智能导购平台（AGPL-3.0）。覆盖“选品 → 搜索比价 → 转链 → 下单 → 订单同步 → 可信归因与返利结算 → 提现 / 推广分销 / 兑换 AI Token”全链路。
+
+## 核心定位与差异化优势
+
+- **双层解耦架构（8 平台 × 5 供应商）**：原生支持淘宝、京东、拼多多、唯品会、抖音、美团、淘宝闪购、滴滴出行 8 大平台官方直连，同时内置大淘客、好单库、订单侠、聚推客、穿山甲 5 大第三方聚合供应商，支持平台配置中心五步向导、主备供应商热切换与智能兜底。
+- **个人零门槛冷启动**：推荐组合「大淘客 + 好单库/订单侠 + 聚推客」免软著、免保证金 1 天跑通；成长期平滑切换官方直连。
+- **AI 能力中心与 25 个 MCP Tools**：集成 24 个国内外 AI 模型平台、治理型 Skill、文件技能包、RAG 知识库、Tinyflow 可视化工作流与多模态创作套件；内置 Spring AI MCP Server（`cps-mcp-server`，SSE 端点 `/sse`）对外暴露 25 个 CPS/CPX 结构化工具。
+- **金融级资金与 AI 安全红线**：金额按分（整数）存储，统一台账 `cps_rebate_asset_ledger`；严守 **AI 对话零资产变更 / 资产域只读红线**；拒绝请求体伪造 `memberId`/`userId`/`tenantId`；营销快照不驱动结算入账。
+- **Agentic 生态闭环**：与 `AgenticTokenHub`、`AgenticAIoT` 保持清晰边界；可用（`AVAILABLE`）返利可经幂等 Saga 兑换为 AI Token。
+
+## 全站核心导航
+
+- 官网首页：https://zhuangpengli.github.io/AgenticCPS-doc/
+- 项目简介与痛点破局：https://zhuangpengli.github.io/AgenticCPS-doc/guide/intro.html
+- 系统架构与模块地图：https://zhuangpengli.github.io/AgenticCPS-doc/guide/architecture.html
+- 10 分钟快速起步：https://zhuangpengli.github.io/AgenticCPS-doc/guide/quick-start.html
+- 8 平台 × 5 供应商选型矩阵：https://zhuangpengli.github.io/AgenticCPS-doc/platforms/overview.html
+- 平台配置中心五步向导：https://zhuangpengli.github.io/AgenticCPS-doc/platforms/onboarding-center.html
+- 聚合供应商实操指南：https://zhuangpengli.github.io/AgenticCPS-doc/platforms/vendor-aggregators.html
+- 推广分销与 6 级返利规则：https://zhuangpengli.github.io/AgenticCPS-doc/features/distributor-and-rebate.html
+- 订单归因与资金安全基线：https://zhuangpengli.github.io/AgenticCPS-doc/features/order-and-funds-safety.html
+- AI 底座与 24 模型平台矩阵：https://zhuangpengli.github.io/AgenticCPS-doc/ai/overview.html
+- CPS MCP Server 与 25 工具：https://zhuangpengli.github.io/AgenticCPS-doc/ai/mcp-server.html
+- AI 对话安全边界与风控红线：https://zhuangpengli.github.io/AgenticCPS-doc/ai/security-boundaries.html
+- Docker Compose 一键部署：https://zhuangpengli.github.io/AgenticCPS-doc/deploy/docker-compose.html
+- 在线演示与实拍截图：https://zhuangpengli.github.io/AgenticCPS-doc/community/showcase.html
+- GitHub 源码仓库：https://github.com/zhuangpengLI/AgenticCPS
+- Gitee 国内镜像：https://gitee.com/zhuangpengli/AgenticCPS

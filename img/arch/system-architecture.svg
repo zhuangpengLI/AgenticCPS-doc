@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d1a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="55%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="16" fill="url(#bg)" stroke="#334155" stroke-width="1.5"/>
+
+  <rect x="240" y="18" width="480" height="40" rx="20" fill="#1e1b4b" stroke="url(#brand)" stroke-width="1.5"/>
+  <text x="480" y="43" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#f8fafc" text-anchor="middle">
+    AgenticCPS 全景技术架构（三端一体 · AI 原生 · 双通道返利）
+  </text>
+
+  <!-- Layer 1: Clients & Agents -->
+  <g transform="translate(28, 76)">
+    <rect width="904" height="92" rx="12" fill="url(#panel)" stroke="#334155"/>
+    <text x="18" y="24" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#a5b4fc">【多端入口与外部 Agent 接入层】</text>
+    <rect x="18" y="36" width="204" height="44" rx="8" fill="#0f172a" stroke="#6366f1"/>
+    <text x="120" y="55" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle">💻 管理后台 admin-vue3</text>
+    <text x="120" y="72" font-family="system-ui,sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">Vue 3.5 · Vite 8 · Element Plus</text>
+
+    <rect x="238" y="36" width="204" height="44" rx="8" fill="#0f172a" stroke="#8b5cf6"/>
+    <text x="340" y="55" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle">📱 移动管理 admin-uniapp</text>
+    <text x="340" y="72" font-family="system-ui,sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">UniApp 3 / unibest 移动运营</text>
+
+    <rect x="458" y="36" width="204" height="44" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+    <text x="560" y="55" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle">🛍️ 会员返利 mall-uniapp</text>
+    <text x="560" y="72" font-family="system-ui,sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">查券转链 · 分销 · AI 导购对话</text>
+
+    <rect x="678" y="36" width="208" height="44" rx="8" fill="#0f172a" stroke="#10b981"/>
+    <text x="782" y="55" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle">🤖 外部 Agent / 服务间</text>
+    <text x="782" y="72" font-family="system-ui,sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">MCP SSE (/sse) · /openapi HMAC</text>
+  </g>
+
+  <line x1="150" y1="168" x2="150" y2="196" stroke="#818cf8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="370" y1="168" x2="370" y2="196" stroke="#818cf8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="590" y1="168" x2="590" y2="196" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrGold)"/>
+  <line x1="810" y1="168" x2="810" y2="196" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+
+  <!-- Layer 2: qiji-server Core -->
+  <g transform="translate(28, 198)">
+    <rect width="904" height="172" rx="12" fill="url(#panel)" stroke="#6366f1" stroke-width="1.4"/>
+    <text x="18" y="25" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#c7d2fe">【后端服务核心 qiji-server（端口 48080 · Java 25 · Spring Boot 4.1.2 · Spring AI 2.0.1）】</text>
+    <text x="886" y="25" font-family="system-ui,sans-serif" font-size="11" fill="#fbbf24" text-anchor="end">/admin-api · /app-api · /openapi · /sse</text>
+
+    <!-- CPS Module -->
+    <rect x="18" y="38" width="282" height="118" rx="10" fill="#0f172a" stroke="#f59e0b"/>
+    <text x="32" y="60" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fcd34d">qiji-module-cps（返利业务核心）</text>
+    <text x="32" y="80" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 配置中心五步向导 &amp; 主备热切换</text>
+    <text x="32" y="99" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 返利工具箱 / 活动中心 / 选品库 / 短链</text>
+    <text x="32" y="118" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 推广员多级分账 / CPX / 归因审计</text>
+    <text x="32" y="137" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 资金台账 / 冻结扣减 / 25 MCP Tools</text>
+
+    <!-- AI Module -->
+    <rect x="312" y="38" width="282" height="118" rx="10" fill="#0f172a" stroke="#a855f7"/>
+    <text x="326" y="60" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#d8b4fe">qiji-module-ai（AI 能力中心）</text>
+    <text x="326" y="80" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 24 个国内外模型平台统一抽象</text>
+    <text x="326" y="99" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 治理型 Skill / 文件技能包 / MCP 治理</text>
+    <text x="326" y="118" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• RAG 知识库 &amp; Tinyflow DAG 工作流</text>
+    <text x="326" y="137" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 写作/绘图/视频/短剧/TTS/ASR/PPT</text>
+
+    <!-- Framework & Base -->
+    <rect x="606" y="38" width="280" height="118" rx="10" fill="#0f172a" stroke="#34d399"/>
+    <text x="620" y="60" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#6ee7b7">qiji-framework &amp; 基础业务底座</text>
+    <text x="620" y="80" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• SaaS 多租户隔离 / RBAC / JWT</text>
+    <text x="620" y="99" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• EncryptTypeHandler 凭证加密落库</text>
+    <text x="620" y="118" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• system / member / pay / mall / mp</text>
+    <text x="620" y="137" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• Quartz 调度 / 滴滴内置 DUnion SDK</text>
+  </g>
+
+  <line x1="200" y1="370" x2="200" y2="398" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrGold)"/>
+  <line x1="480" y1="370" x2="480" y2="398" stroke="#818cf8" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="760" y1="370" x2="760" y2="398" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+
+  <!-- Layer 3: Infrastructure & External -->
+  <g transform="translate(28, 400)">
+    <rect width="904" height="118" rx="12" fill="url(#panel)" stroke="#334155"/>
+    <text x="18" y="24" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#94a3b8">【外部联盟通道 · AI 模型与基础设施层】</text>
+
+    <rect x="18" y="36" width="320" height="68" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+    <text x="178" y="57" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#fcd34d" text-anchor="middle">8 大平台官方直连 + 5 大聚合供应商</text>
+    <text x="178" y="76" font-family="system-ui,sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">淘宝 / 京东 / 拼多多 / 唯品会 / 抖音 / 美团 / 闪购 / 滴滴</text>
+    <text x="178" y="94" font-family="system-ui,sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">大淘客 · 好单库 · 订单侠 · 聚推客 · 穿山甲</text>
+
+    <rect x="354" y="36" width="260" height="68" rx="8" fill="#0f172a" stroke="#8b5cf6"/>
+    <text x="484" y="57" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#d8b4fe" text-anchor="middle">数据存储 &amp; 向量检索</text>
+    <text x="484" y="76" font-family="system-ui,sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">MySQL 8 · Redis / Redisson 4.8</text>
+    <text x="484" y="94" font-family="system-ui,sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">向量库：Simple / Redis / Qdrant / Milvus</text>
+
+    <rect x="630" y="36" width="256" height="68" rx="8" fill="#0f172a" stroke="#10b981"/>
+    <text x="758" y="57" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#6ee7b7" text-anchor="middle">Agentic 生态 &amp; 大模型 API</text>
+    <text x="758" y="76" font-family="system-ui,sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">AgenticTokenHub · AgenticAIoT</text>
+    <text x="758" y="94" font-family="system-ui,sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">通义 / DeepSeek / 豆包 / OpenAI / Claude 等</text>
+  </g>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d1a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="brand2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <marker id="a1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#818cf8"/>
+    </marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="a3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="16" fill="url(#bg2)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="220" y="18" width="520" height="38" rx="19" fill="#1e1b4b" stroke="url(#brand2)" stroke-width="1.5"/>
+  <text x="480" y="42" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#f8fafc" text-anchor="middle">
+    双层解耦架构：平台适配器 × 供应商客户端（官方 / 聚合热切换）
+  </text>
+
+  <!-- Left: Caller -->
+  <rect x="28" y="92" width="176" height="240" rx="12" fill="#111827" stroke="#6366f1" stroke-width="1.3"/>
+  <text x="116" y="122" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#c7d2fe" text-anchor="middle">统一业务服务层</text>
+  <rect x="44" y="138" width="144" height="38" rx="7" fill="#1e293b" stroke="#475569"/>
+  <text x="116" y="162" font-family="system-ui,sans-serif" font-size="11.5" fill="#f1f5f9" text-anchor="middle">商品搜索 / 跨平台比价</text>
+  <rect x="44" y="186" width="144" height="38" rx="7" fill="#1e293b" stroke="#475569"/>
+  <text x="116" y="210" font-family="system-ui,sans-serif" font-size="11.5" fill="#f1f5f9" text-anchor="middle">智能混合转链 &amp; 解析</text>
+  <rect x="44" y="234" width="144" height="38" rx="7" fill="#1e293b" stroke="#475569"/>
+  <text x="116" y="258" font-family="system-ui,sans-serif" font-size="11.5" fill="#f1f5f9" text-anchor="middle">并发订单同步与归因</text>
+  <rect x="44" y="282" width="144" height="36" rx="7" fill="#1e293b" stroke="#475569"/>
+  <text x="116" y="304" font-family="system-ui,sans-serif" font-size="11.5" fill="#f1f5f9" text-anchor="middle">活动拉取 &amp; 连接自检</text>
+
+  <line x1="204" y1="212" x2="246" y2="212" stroke="#818cf8" stroke-width="2" marker-end="url(#a1)"/>
+
+  <!-- Middle: Factory & Adapter -->
+  <rect x="250" y="92" width="236" height="240" rx="12" fill="#111827" stroke="#a855f7" stroke-width="1.4"/>
+  <text x="368" y="120" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#d8b4fe" text-anchor="middle">CpsPlatformClientFactory</text>
+  <text x="368" y="140" font-family="system-ui,sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">路由键：vendorCode : platformCode</text>
+
+  <rect x="268" y="156" width="200" height="58" rx="8" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="368" y="178" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#e0e7ff" text-anchor="middle">CpsPlatformClient 适配器</text>
+  <text x="368" y="198" font-family="system-ui,sans-serif" font-size="10.5" fill="#a5b4fc" text-anchor="middle">8 平台统一能力声明 &amp; 异常降级</text>
+
+  <rect x="268" y="226" width="200" height="88" rx="8" fill="#0f172a" stroke="#fbbf24"/>
+  <text x="368" y="248" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#fcd34d" text-anchor="middle">平台配置中心运行态</text>
+  <text x="368" y="268" font-family="system-ui,sans-serif" font-size="10.5" fill="#cbd5e1" text-anchor="middle">• 主供应商一键热切换</text>
+  <text x="368" y="284" font-family="system-ui,sans-serif" font-size="10.5" fill="#cbd5e1" text-anchor="middle">• 备用供应商兜底 &amp; 多 PID</text>
+  <text x="368" y="300" font-family="system-ui,sans-serif" font-size="10.5" fill="#cbd5e1" text-anchor="middle">• 发布事务提交后统一失效缓存</text>
+
+  <!-- Branches to Right -->
+  <path d="M 486 175 C 520 175, 520 145, 554 145" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#a2)"/>
+  <path d="M 486 248 C 520 248, 520 278, 554 278" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#a3)"/>
+
+  <!-- Right Top: Aggregators -->
+  <rect x="558" y="84" width="374" height="122" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.4"/>
+  <text x="576" y="110" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#6ee7b7">通道 A：第三方聚合供应商（冷启动零门槛）</text>
+  <text x="576" y="132" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 大淘客 (dataoke)：淘宝 / 京东 / 拼多多</text>
+  <text x="576" y="152" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 好单库 (haodanku) &amp; 订单侠 (dingdanxia)：四平台 + 活动</text>
+  <text x="576" y="172" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 聚推客 (jutuike)：外卖 / 出行 / 票务 / 同程活动</text>
+  <text x="576" y="192" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 穿山甲 (csj)：抖音官方聚合检索、转链与 28733 订单</text>
+
+  <!-- Right Bottom: Official -->
+  <rect x="558" y="222" width="374" height="122" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="576" y="248" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fcd34d">通道 B：8 大平台官方直连（规模化零中间抽成）</text>
+  <text x="576" y="270" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 淘宝 &amp; 淘宝闪购 (TOP OpenAPI) · 京东 (JOS SDK)</text>
+  <text x="576" y="290" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 拼多多 (多多客 DDK) · 唯品会 (VOP SDK 2.0)</text>
+  <text x="576" y="310" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 抖音 (巨量百应/抖客) · 美团 (Shepherd Gateway)</text>
+  <text x="576" y="330" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">• 滴滴出行 (仓内加固 qiji-module-cps-sdk-dunion)</text>
+
+  <!-- Bottom note -->
+  <rect x="28" y="366" width="904" height="52" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="480" y="390" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#f8fafc" text-anchor="middle">
+    三阶段平滑演进：阶段 1（零软著聚合秒跑通）→ 阶段 2（京东/唯品会/滴滴官方直连）→ 阶段 3（全平台官方直连 + 聚合备灾）
+  </text>
+  <text x="480" y="408" font-family="system-ui,sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">
+    所有凭据均通过 EncryptTypeHandler 加密落库，绝不输出至响应或明文日志
+  </text>
+</svg>
