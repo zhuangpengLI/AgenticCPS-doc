@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d1a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="arY" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="16" fill="url(#bg3)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="210" y="18" width="540" height="38" rx="19" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="480" y="42" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700" fill="#f8fafc" text-anchor="middle">
+    资金安全与返利兑换 AI Token 幂等 Saga 状态机
+  </text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="96" width="166" height="86" rx="10" fill="#0f172a" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="111" y="122" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#c7d2fe" text-anchor="middle">1. 确定性 UI 发起</text>
+  <text x="111" y="143" font-family="system-ui,sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">登录态 JWT 校验</text>
+  <text x="111" y="162" font-family="system-ui,sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">校验 AVAILABLE 余额</text>
+
+  <line x1="194" y1="139" x2="226" y2="139" stroke="#818cf8" stroke-width="2" marker-end="url(#arB)"/>
+
+  <!-- Step 2 -->
+  <rect x="230" y="96" width="186" height="86" rx="10" fill="#0f172a" stroke="#8b5cf6" stroke-width="1.4"/>
+  <text x="323" y="122" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#d8b4fe" text-anchor="middle">2. 创建兑换单 &amp; 冻结</text>
+  <text x="323" y="143" font-family="system-ui,sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">生成全局幂等键</text>
+  <text x="323" y="162" font-family="system-ui,sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">写入冻结台账 (分)</text>
+
+  <line x1="416" y1="139" x2="448" y2="139" stroke="#818cf8" stroke-width="2" marker-end="url(#arB)"/>
+
+  <!-- Step 3 -->
+  <rect x="452" y="96" width="210" height="86" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="557" y="122" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#fcd34d" text-anchor="middle">3. 调用 AgenticTokenHub</text>
+  <text x="557" y="143" font-family="system-ui,sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">HMAC OpenAPI 6 请求头</text>
+  <text x="557" y="162" font-family="system-ui,sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">提交 AI Token 充值入账</text>
+
+  <!-- Branches -->
+  <path d="M 662 115 L 714 115" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arG)"/>
+  <path d="M 662 139 L 690 139 L 690 218 L 714 218" fill="none" stroke="#f87171" stroke-width="2" marker-end="url(#arR)"/>
+  <path d="M 662 162 L 680 162 L 680 302 L 714 302" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arY)"/>
+
+  <!-- Outcome 1: Success -->
+  <rect x="718" y="84" width="214" height="62" rx="10" fill="#064e3b" fill-opacity="0.45" stroke="#10b981" stroke-width="1.4"/>
+  <text x="825" y="108" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7" text-anchor="middle">✅ 成功 → 确认扣减</text>
+  <text x="825" y="129" font-family="system-ui,sans-serif" font-size="10.5" fill="#d1fae5" text-anchor="middle">冻结转实扣 · Token 到账 · 审计归档</text>
+
+  <!-- Outcome 2: Failure -->
+  <rect x="718" y="186" width="214" height="62" rx="10" fill="#7f1d1d" fill-opacity="0.4" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="825" y="210" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#fca5a5" text-anchor="middle">❌ 明确失败 → 自动解冻</text>
+  <text x="825" y="231" font-family="system-ui,sans-serif" font-size="10.5" fill="#fee2e2" text-anchor="middle">退回 AVAILABLE 余额 · 记录失败原因</text>
+
+  <!-- Outcome 3: Timeout -->
+  <rect x="718" y="272" width="214" height="62" rx="10" fill="#78350f" fill-opacity="0.4" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="825" y="296" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#fde68a" text-anchor="middle">⏳ 超时 → PROCESSING 补偿</text>
+  <text x="825" y="317" font-family="system-ui,sans-serif" font-size="10.5" fill="#fef3c7" text-anchor="middle">保留冻结态 · 定时对账幂等终态收敛</text>
+
+  <!-- Red line box -->
+  <rect x="28" y="216" width="634" height="150" rx="12" fill="#1e293b" stroke="#ef4444" stroke-dasharray="5 3" stroke-width="1.3"/>
+  <text x="46" y="244" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fca5a5">🛡️ 资金与 AI 安全铁律（全链路不可绕过）</text>
+  <text x="46" y="270" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">1. AI 对话域资产严格只读：禁止大模型通过对话直接触发返利扣减、提现或无确认兑换。</text>
+  <text x="46" y="294" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">2. 零信任请求体身份：拒绝参数伪造 memberId / userId / tenantId，仅信任服务端会话或签名信封。</text>
+  <text x="46" y="318" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">3. 事实与快照分离：商品搜索/选品快照仅用于推荐展示，绝不驱动订单佣金与返利结算入账。</text>
+  <text x="46" y="342" font-family="system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">4. 全量台账可追溯：金额按分（整数）存储，每笔变更均写入不可变 cps_rebate_asset_ledger。</text>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "name": "agenticcps-docs",
+  "version": "1.0.0",
+  "description": "AgenticCPS - 面向一人公司与小团队的 AI 原生 CPS 联盟返利与智能导购平台官方文档",
+  "private": true,
+  "scripts": {
+    "docs:dev": "vitepress dev .",
+    "docs:build": "vitepress build .",
+    "docs:preview": "vitepress preview ."
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
