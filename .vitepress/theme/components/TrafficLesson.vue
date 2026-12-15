@@ -1,0 +1,116 @@
+<script setup lang="ts">
+import { computed, nextTick, ref } from 'vue'
+import { useData, withBase } from 'vitepress'
+import { traffic } from '../../traffic'
+import { pageUrl } from '../../navigation'
+
+const { page } = useData()
+const props = defineProps<{ playlist?: boolean }>()
+const selected = ref(0)
+const current = computed(() =>
+  props.playlist ? traffic[selected.value] : traffic.find((item) => item.path + '.md' === '/' + page.value.relativePath)
+)
+const media = computed(() => withBase('/media/traffic/' + current.value?.slug))
+const player = ref<HTMLVideoElement>()
+async function playLesson(index: number) {
+  selected.value = index
+  await nextTick()
+  const video = player.value
+  if (!video) return
+  video.scrollIntoView({ block: 'center' })
+  video.focus({ preventScroll: true })
+  // Browsers that restrict scripted playback still show native controls.
+  await video.play().catch(() => {})
+}
+</script>
+
+<template>
+  <div v-if="current" class="lessons" :class="{ playlist }">
+    <div class="screen">
+      <video
+        ref="player"
+        :key="media"
+        :src="media + '.mp4'"
+        :poster="media + '.jpg'"
+        :aria-label="current.topic + '短片，' + current.title"
+        controls
+        playsinline
+        preload="none"
+        width="1080"
+        height="1920"
+      >
+        <track kind="captions" srclang="zh" label="中文" :src="media + '.vtt'" />
+      </video>
+      <div class="notes">
+        <span>第 {{ current.number }} 讲　/　{{ current.topic }}　·　约 {{ current.seconds }} 秒</span>
+        <strong v-if="playlist">{{ current.title }}</strong>
+        <p>{{ current.summary }}</p>
+        <a v-if="playlist" :href="pageUrl(current.path)">读本讲文章 →</a>
+        <a v-else :href="pageUrl('/blog/')">查看专栏全部九讲 →</a>
+        <div class="files">
+          <a :href="media + '.mp4'" download>下载视频</a>
+          <a :href="media + '.vtt'" download>中文字幕</a>
+        </div>
+      </div>
+    </div>
+    <ol v-if="playlist" aria-label="九讲文章与短片">
+      <li v-for="(item,i) in traffic" :key="item.path" :class="{ active: i === selected }">
+        <button type="button" :aria-label="'播放第' + item.number + '讲短片'" :aria-pressed="i === selected" @click="playLesson(i)">
+          <span aria-hidden="true">▶</span> {{ item.number }} {{ item.topic }}
+        </button>
+        <a :href="pageUrl(item.path)">{{ item.title }}</a>
+      </li>
+    </ol>
+  </div>
+</template>
+
+<style scoped>
+.lessons { margin: 24px 0 32px; }
+.screen {
+  display: flex;
+  gap: clamp(16px, 3vw, 32px);
+  align-items: center;
+  padding: 18px;
+  background: var(--vp-c-bg-soft);
+  border-radius: 18px;
+}
+video {
+  flex: none;
+  display: block;
+  width: min(40%, 205px);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #071825;
+  border-radius: 11px;
+}
+.notes { max-width: 400px; }
+.notes span, .files a { color: var(--vp-c-text-2); font-size: 13px; }
+.notes strong { display: block; font-size: clamp(21px, 2.1vw, 29px); line-height: 1.45; margin-top: 12px; text-wrap: balance; }
+.notes p { line-height: 1.75; margin: 12px 0 18px; text-wrap: pretty; }
+.notes > a { font-size: 15px; font-weight: 600; }
+.files { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 18px; }
+.playlist .screen { padding: 22px 5%; justify-content: center; }
+.playlist video { width: min(40%, 228px); }
+.lessons ol { margin: 22px 0; list-style: none; padding: 0; }
+.lessons li {
+  display: grid;
+  grid-template-columns: 172px 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--vp-c-divider);
+  margin: 0;
+  padding: 14px 6px;
+}
+li a { color: var(--vp-c-text-1); font-weight: 600; text-decoration: none; }
+li button { display: flex; align-items: center; gap: 9px; font-size: 14px; line-height: 26px; color: var(--vp-c-text-2); }
+li button span { font-size: 11px; width: 26px; border-radius: 50%; background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
+li.active button span, li button:hover span { background: var(--vp-c-brand-3); color: white; }
+li.active button, li a:hover, .files a:hover { color: var(--vp-c-brand-1); }
+@media (max-width: 600px) {
+  .screen, .playlist .screen { flex-direction: column; padding: 18px; }
+  video, .playlist video { width: min(100%, 240px); }
+  .notes { width: 100%; }
+  .notes p { margin: 6px 0 10px; font-size: 15px; }
+  .files { margin-top: 8px; }
+  .lessons li { grid-template-columns: 1fr; gap: 6px; }
+}
+</style>

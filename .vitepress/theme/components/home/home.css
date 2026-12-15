@@ -715,6 +715,12 @@
   background: white;
   color: #232e70;
 }
+.ac .trial .go {
+  display: flex;
+  width: fit-content;
+  margin: 20px 0 0;
+  color: white;
+}
 .ac .trial video {
   width: 38%;
   border-radius: 14px;
@@ -1027,6 +1033,9 @@
   }
   .ac .trial video {
     width: 100%;
+  }
+  .ac .trial .go {
+    margin-inline: auto;
   }
   .ac .foot-grid {
     font-size: 13px;

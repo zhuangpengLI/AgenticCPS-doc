@@ -3,11 +3,17 @@ title: 货架流量｜保温杯摆了二十款，为什么顾客还在问买哪�
 description: 用通勤、办公、长途三种场景设计保温杯选品主题，在 AgenticCPS 里核对规格、券期、推广链接和前台展示。
 ---
 
+<script setup>
+import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
+</script>
+
 # 03 货架流量｜保温杯摆了二十款，为什么顾客还在问买哪只？
 
 试试把手机递给一位同事，请他在你的选品页挑一只上班用的保温杯。假设他连续点开五张几乎一样的白色杯子，最后抬头问你，「哪一只窄一点？我的包侧袋很小。」
 
 把他刚才问的这句话写在第一张卡上，可能比再添五只杯子更有用。
+
+<TrafficLesson />
 
 ## 一排货架，先回答三个问题
 

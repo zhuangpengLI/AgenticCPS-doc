@@ -7,7 +7,7 @@ const { page } = useData()
 const current = computed(() => sectionFor(page.value.relativePath))
 const next = computed(() =>
   current.value?.items
-    .filter((x) => !page.value.relativePath.endsWith(x.link.slice(1) + '.md') && x.link !== '/guide/')
+    .filter((x) => x.link !== '/' + page.value.relativePath.replace(/index\.md$|\.md$/, '') && x.link !== '/guide/')
     .slice(0, 3)
 )
 const count = ref(0)

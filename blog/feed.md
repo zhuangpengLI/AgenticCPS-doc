@@ -3,11 +3,17 @@ title: 推荐流量｜刷到一只保温杯，什么画面会让人停下来？
 description: 从背包侧袋的一次取放测试，到 AgenticCPS 推广转链和订单核对，拆解一条推荐视频该拍什么、发完看什么。
 ---
 
+<script setup>
+import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
+</script>
+
 # 02 推荐流量｜刷到一只保温杯，什么画面会让人停下来？
 
 假设你在地铁上刷到两段视频。一段开场是「今天给大家推荐一款高颜值保温杯」，另一段里，博主单手去拔侧袋里的杯子，整个背包跟着提了起来。
 
 如果你也曾一手拎早餐、一手和背包较劲，可能会想看下去。这只杯子最后怎么拿出来的？
+
+<TrafficLesson />
 
 ## 先让观众看见麻烦
 

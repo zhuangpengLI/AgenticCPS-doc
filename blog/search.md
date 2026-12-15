@@ -3,6 +3,10 @@ title: 搜索流量｜想买百元内的通勤杯，为什么先问包有多大�
 description: 用一条保温杯搜索词，练习拆出购买条件、排除不同规格，再用 AgenticCPS 商品广场核对券后价。
 ---
 
+<script setup>
+import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
+</script>
+
 # 01 搜索流量｜想买百元内的通勤杯，为什么先问包有多大？
 
 「100 元以内、能放进通勤包侧袋的保温杯。」
@@ -10,6 +14,8 @@ description: 用一条保温杯搜索词，练习拆出购买条件、排除不�
 假设这是你今天在站内搜索里看到的一句话。你花半小时整理出十款百元内的杯子，读者划到最后，留下一条评论。
 
 「哪一款能放进我的包？」
+
+<TrafficLesson />
 
 ## 把最难回答的那半句放到前面
 

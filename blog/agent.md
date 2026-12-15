@@ -1,9 +1,13 @@
 ---
-title: 用户说「帮我买个杯子」，AI 导购该先问什么？
+title: AI 导购｜用户说「帮我买个杯子」，AI 导购该先问什么？
 description: 从预算和背包侧袋尺寸出发，用 AgenticCPS 的 MCP 搜索与比价工具筛选保温杯，练习核实用券条件、标注未知信息和交还购买决定。
 ---
 
-# 用户说「帮我买个杯子」，AI 导购该先问什么？
+<script setup>
+import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
+</script>
+
+# 09 AI 导购｜用户说「帮我买个杯子」，AI 导购该先问什么？
 
 「帮我买个杯子。」
 
@@ -15,6 +19,8 @@ description: 从预算和背包侧袋尺寸出发，用 AgenticCPS 的 MCP 搜�
 > **用户**　直径 7 厘米的水瓶刚好能塞进去，想换个细一点的。
 
 这时，搜索框里多了一个很有用的条件。用户愿意少装一点水，换一只上车前能顺手塞进包里的杯子。
+
+<TrafficLesson />
 
 ## 有些条件交给工具，有些得翻详情
 

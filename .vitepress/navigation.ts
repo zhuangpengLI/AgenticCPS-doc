@@ -1,5 +1,6 @@
 import { solutions } from './plans'
 import { SITE_META } from './site-meta'
+import { traffic } from './traffic'
 
 const group = (text: string, pages: string[][]) => ({
   text,
@@ -68,7 +69,11 @@ export const sections = [
     ['部署与运营排错', '/deploy/faq'],
     ['社区与支持', '/community/community']
   ]),
-  group('更新日志', [['版本新特性', '/guide/whats-new']])
+  group('更新日志', [['版本新特性', '/guide/whats-new']]),
+  group('流量来了，然后呢？', [
+    ['运营专栏 · 九讲视频', '/blog/'],
+    ...traffic.map((item) => [item.number + ' ' + item.topic, item.path])
+  ])
 ]
 
 const [
@@ -83,7 +88,8 @@ const [
   cases,
   license,
   support,
-  updates
+  updates,
+  column
 ] = sections
 
 export const nav = [
@@ -95,7 +101,7 @@ export const nav = [
   { text: '开发者中心', link: '/developer/overview' },
   {
     text: '帮助文档',
-    items: [start.items[0], start.items[2], ...deploy.items, ...support.items, updates.items[0]]
+    items: [start.items[0], column.items[0], start.items[2], ...deploy.items, ...support.items, updates.items[0]]
   },
   { text: '版本价格', link: '/pricing' }
 ]
@@ -104,7 +110,7 @@ export const footerGroups = [
   { text: '产品与功能', items: [...product.items, ...operations.items.slice(0, 2)] },
   { text: '解决方案', items: [cases.items[0], cases.items[1], cases.items[5], cases.items[8]] },
   { text: '开发者资源', items: [...developer.items.slice(0, 3), ai.items[2]] },
-  { text: '帮助与支持', items: [start.items[0], ...deploy.items, support.items[0]] },
+  { text: '帮助与支持', items: [start.items[0], column.items[0], ...deploy.items, support.items[0]] },
   { text: '商业合作', items: license.items },
   group('开源社区', [
     ['交流与支持', '/community/community'],
