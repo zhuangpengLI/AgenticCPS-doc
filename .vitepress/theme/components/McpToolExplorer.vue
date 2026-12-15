@@ -2,12 +2,13 @@
   <div id="mcp-explorer" class="cps-tool-card">
     <div class="cps-tool-header">
       <div class="cps-tool-title">
-        <span>🤖 全量 25 个 CPS / CPX MCP Tools 交互浏览器</span>
-        <span class="cps-tool-badge">Spring AI 2.0.1</span>
+        <span>CPS / CPX 工具目录 · {{ tools.length }} 项</span>
+        <span class="cps-tool-badge">仅展示登记信息</span>
       </div>
       <input
         v-model="keyword"
-        type="text"
+        type="search"
+        aria-label="搜索 MCP 工具"
         placeholder="搜索工具名或用途，如 link / order / cpx..."
         class="tool-search"
       />
@@ -20,6 +21,7 @@
           :key="g"
           class="tab-btn"
           :class="{ active: activeGroup === g }"
+          :aria-pressed="activeGroup === g"
           @click="activeGroup = g"
         >
           {{ g }} ({{ countGroup(g) }})
@@ -27,12 +29,13 @@
       </div>
 
       <div class="risk-legend">
-        <span class="r-badge READ_ONLY">READ_ONLY 只读安全</span>
+        <span class="r-badge READ_ONLY">READ_ONLY 只读</span>
         <span class="r-badge ATTRIBUTION_WRITE">ATTRIBUTION_WRITE 受控归因写入</span>
         <span class="r-badge ASSET_WRITE">ASSET_WRITE 资金红线（禁止 AI 对话直接调用）</span>
       </div>
 
-      <div class="tool-list">
+      <p v-if="!filteredTools.length" role="status">当前分组没有匹配项，试试其他关键词或切换到“全部”。</p>
+      <div v-else class="tool-list">
         <div v-for="t in filteredTools" :key="t.name" class="tool-item">
           <div class="tool-item-top">
             <code class="tool-name">{{ t.name }}</code>
@@ -45,10 +48,10 @@
 
       <div class="config-box">
         <div class="config-head">
-          <span>📋 一键生成外部 Agent（Claude / Cursor / Codex）MCP SSE 配置</span>
+          <span>SSE 地址配置示例 · 请先在服务端排除资产写工具</span>
           <div class="config-controls">
-            <input v-model="serverBase" type="text" class="url-input" />
-            <button class="copy-btn" @click="copyConfig">{{ copied ? '✅ 已复制' : '复制 JSON' }}</button>
+            <input v-model="serverBase" aria-label="MCP SSE 地址" type="text" class="url-input" />
+            <button class="copy-btn" @click="copyConfig">{{ copied ? '已复制' : '复制 JSON' }}</button>
           </div>
         </div>
         <pre class="json-preview">{{ mcpJson }}</pre>
@@ -91,7 +94,7 @@ const tools: McpTool[] = [
   { name: 'cps_analyze_order_trend', group: '订单、画像与返利查询', risk: 'READ_ONLY', desc: '分析可信会员已归因 CPS 订单的成交、客单价与返利时间趋势。' },
   { name: 'cps_get_rebate_balance', group: '资产与生态兑换', risk: 'READ_ONLY', desc: '查询当前可信会员可兑换（AVAILABLE）返利余额。' },
   { name: 'cps_query_exchange_status', group: '资产与生态兑换', risk: 'READ_ONLY', desc: '查询返利兑换 AI Token 的订单处理状态。' },
-  { name: 'cps_create_token_exchange', group: '资产与生态兑换', risk: 'ASSET_WRITE', desc: '创建返利兑换 Token 订单（仅允许受控服务/确定性 UI 流程，禁止绑定至普通 AI 对话角色）。' },
+  { name: 'cps_create_token_exchange', group: '资产与生态兑换', risk: 'ASSET_WRITE', desc: '创建返利兑换 Token 订单（禁止向 AI 对话及 Agent 开放，应在服务端排除该工具）。' },
   { name: 'cpx_list_tasks', group: 'CPX 任务与内容', risk: 'READ_ONLY', desc: '查询已发布的 CPX/CPS 推广任务列表。' },
   { name: 'cpx_get_task_detail', group: 'CPX 任务与内容', risk: 'READ_ONLY', desc: '查询单个 CPX/CPS 任务详情与规则。' },
   { name: 'cpx_generate_tracking_link', group: 'CPX 任务与内容', risk: 'ATTRIBUTION_WRITE', desc: '生成 CPX/CPS 任务跟踪链接并绑定可信会员归因。' },
@@ -153,6 +156,7 @@ async function copyConfig() {
 
 <style scoped>
 .tool-search {
+  max-width: 100%;
   padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid var(--vp-c-border);
@@ -194,6 +198,7 @@ async function copyConfig() {
 }
 
 .r-badge {
+  overflow-wrap: anywhere;
   font-size: 11px;
   font-weight: 700;
   padding: 2px 8px;
@@ -217,7 +222,7 @@ async function copyConfig() {
 
 .tool-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: 10px;
   max-height: 400px;
   overflow-y: auto;
@@ -241,6 +246,7 @@ async function copyConfig() {
 }
 
 .tool-name {
+  overflow-wrap: anywhere;
   font-size: 12.5px;
   font-weight: 700;
   color: var(--vp-c-brand-1);
@@ -280,12 +286,15 @@ async function copyConfig() {
 }
 
 .config-controls {
+  max-width: 100%;
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .url-input {
+  max-width: 100%;
   padding: 4px 10px;
   border-radius: 6px;
   border: 1px solid var(--vp-c-border);

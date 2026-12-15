@@ -1,6 +1,15 @@
-# 🔌 CPS MCP Server 与 25 个结构化工具
+---
+title: MCP Server 与工具目录
+description: 查看 AgenticCPS 登记的 25 项 MCP 工具，核对运行时可用范围、SSE 端点、商品搜索示例与资产权限边界。
+---
 
-AgenticCPS 内置基于 Spring AI 2.0.1（`spring-ai-starter-mcp-server-webmvc`）的同步 **MCP Server**，让 Claude Desktop、Cursor、Codex、OpenClaw 或任意自研 AI Agent 无需逐个对接电商平台 API，即可直接获得跨平台搜券、比价、共振选品、转链与订单查询能力。
+# CPS MCP Server 与 25 个结构化工具 {#🔌-cps-mcp-server-与-25-个结构化工具}
+
+AgenticCPS 可通过 MCP 向受控客户端提供商品搜索、比价与选品工具。接入前先确认部署方允许开放哪些工具，特别是会员查询和归因写入的权限。
+
+::: warning 先核对工具范围
+当前源码仍登记了资产写工具。接入 AI 对话或 Agent 前，必须在服务端排除资产写入，并确认工具发现列表、角色绑定和工作流没有开放该能力。若无法隔离，请暂缓连接。详见[AI 对话安全边界](/ai/security-boundaries)。
+:::
 
 ---
 
@@ -10,15 +19,15 @@ AgenticCPS 内置基于 Spring AI 2.0.1（`spring-ai-starter-mcp-server-webmvc`�
 | :--- | :--- | :--- |
 | **服务名称** | `cps-mcp-server` | Spring AI MCP Server 标识 |
 | **传输协议** | SSE（Server-Sent Events） | 同步 WebMVC 实现 |
-| **SSE 连接端点** | `http://127.0.0.1:48080/sse` | 外部 Agent 连接入口 |
+| **SSE 连接端点** | `http://127.0.0.1:48080/sse` | 本机地址示例，按实际部署确认传输方式和访问权限 |
 | **消息上报端点** | `/mcp/message` | MCP 协议客户端消息通道 |
-| **暴露工具总数** | **25 个**（6 大能力组） | 与 `CpsMcpToolConfiguration` / `CpsMcpToolRiskRegistry` 源码完全一致 |
+| **源码登记项** | **25 个**（6 大能力组） | 21 项只读、3 项归因写入、1 项资产写入。实际可见范围以服务端策略和客户端发现结果为准 |
 
 ---
 
 ## 二、25 个 MCP Tools 交互浏览器与客户端配置生成
 
-在下方按能力分组检索全部 25 个工具、查看每个工具的风险等级，并一键复制外部 Agent 的 JSON 接入配置：
+按分类或用途筛选工具。目录仅展示源码登记信息，配置示例用于说明地址，具体格式、认证和传输支持请按所用客户端核对。
 
 <McpToolExplorer />
 
@@ -26,14 +35,37 @@ AgenticCPS 内置基于 Spring AI 2.0.1（`spring-ai-starter-mcp-server-webmvc`�
 
 ## 三、外部 Agent（Codex / Claude / Cursor）接入实战
 
-1. 启动 AgenticCPS 后端（本地端口 `48080`，确认已至少配置一个有效电商供应商，如大淘客或好单库）。
-2. 在你的 Agent 客户端 MCP 配置文件中填入上方工具生成的 `mcpServers` JSON（如果通过 Nginx 暴露公网，请确保配置了 `proxy_buffering off` 与访问鉴权）。
-3. 重启或刷新 Agent 客户端，即可用自然语言直接测试：
-   - *“帮我全网搜索 200 元以内的降噪蓝牙耳机，跨平台比价后按券后到手净价排前 3 名”* → 自动触发 `cps_search_goods` + `cps_compare_prices`。
-   - *“从已发布的精选主题里挑 3 款高佣露营好物，分析卖点并给出小红书推广建议”* → 自动触发 `cps_list_selection_themes` + `cps_promotion_strategy_advice`。
-   - *“帮我查询本周已归因的返利汇总并解释返利怎么结算”* → 自动触发 `cps_get_rebate_summary` + `cps_explain_rebate`（需在可信会员上下文中调用）。
+1. 在隔离测试环境启动后端，配置一个具备查询权限的商品渠道。为测试角色只开放 `cps_search_goods` 和 `cps_compare_prices`。
+2. 核实部署的传输协议和认证要求。支持 SSE 的客户端可参考上方地址配置，连接后检查实际工具列表。仅填写 URL 不会授予会员身份。
+3. 发送“搜索 200 元以内的电饭煲，给我三款候选”。对照工具参数和渠道返回值，检查结果中的平台、价格、商品标识，不要将估算值当作结算依据。
 
-::: warning 重要安全提醒
-- 外部 Agent 调用涉及会员订单或余额的工具时，**严禁在参数中直接手传 `memberId` 或 `userId`**（会被系统以 `UNTRUSTED_IDENTITY` 拦截），必须经由受信任的服务端登录会话或签名信封注入 `ToolContext`。
-- `cps_create_token_exchange` 属于 `ASSET_WRITE` 级工具，**禁止直接开放给普通 AI 对话角色**。
-:::
+## 商品搜索工具示例
+
+**工具名** `cps_search_goods` · 通过已授权的 MCP 会话调用，风险登记为只读。以下示例是工具参数与业务结果，省略协议封装，不对应同名 HTTP 接口。
+
+| 参数 | 说明 |
+| --- | --- |
+| `keyword` | 必填，商品关键词 |
+| `platform_code` / `vendor_code` | 可选，指定平台后可选择供应商 |
+| `price_min` / `price_max` | 可选，价格区间，单位元 |
+| `page_size` | 可选，默认 10，返回数量限制在 1 至 20 |
+
+```json
+{"keyword":"电饭煲","price_max":200,"page_size":3}
+```
+
+| 结果字段 | 说明 |
+| --- | --- |
+| `total` / `returned` | 本次候选数量及实际返回数量 |
+| `platformCounts` / `goods` | 各平台候选数及商品数组 |
+| `selectionNote` / `error` | 选择依据及错误提示 |
+
+下面是 `CpsSearchGoodsToolFunction` 中查询异常时的返回结构。
+
+```json
+{"total":0,"returned":0,"platformCounts":{},"goods":[],"selectionNote":null,"error":"搜索失败，请稍后重试"}
+```
+
+**排查**　连接失败先确认服务端传输配置与网关路径。能连接但看不到工具时核对角色和租户策略。出现搜索失败时检查渠道授权，若商品缺少价格则需要人工核价。
+
+源码对照见 `CpsMcpToolConfiguration`、`CpsMcpToolRiskRegistry`、`CpsSearchGoodsToolFunction` 和 `qiji-server` 的 `application.yaml`。

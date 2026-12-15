@@ -1,6 +1,11 @@
-# 💬 交流社区与知识星球
+---
+title: 交流社区与知识星球
+description: 查找 AgenticCPS 技术交流群、项目负责人微信、流量主试用申请和源码仓库。
+---
 
-欢迎加入 **AgenticCPS 开源交流社区**，与一人公司创业者、CPS 淘客联盟实战运营以及 AI Agent 开发者一起探索 **Vibe Coding + CPS 商业变现** 的无限可能！
+# 交流社区与知识星球 {#💬-交流社区与知识星球}
+
+遇到部署问题，先查[常见问题](/deploy/faq)。需要技术交流、版本咨询或参与贡献，可按下方说明选择渠道。
 
 ---
 
@@ -12,15 +17,15 @@
 
 | 渠道 | 二维码 | 说明与服务 |
 | :---: | :---: | :--- |
-| **🌟 知识星球（精品社区）** | <img src="/img/community/zsxq.jpg" alt="AgenticCPS 知识星球" width="180" style="border-radius:10px;" /> | 付费精品社区：完整从零部署实战、核心源码深度解析、一人公司 CPS 创业与 Vibe Coding 案例分享、专属优先答疑 |
-| **👥 微信技术交流群** | <img src="/img/community/wechat-group.jpg" alt="微信技术交流群" width="180" style="border-radius:10px;" /> | 免费技术交流、版本发布动态、日常部署排错与功能建议探讨 |
-| **🤝 添加群主微信** | <img src="/img/community/wechat-owner.png" alt="群主微信" width="180" style="border-radius:10px;" /> | 群二维码过期进群、商务合作、广告投放、资源互换或定制需求，请备注：`进技术交流群` / `广告合作` / `资源互换` |
+| **知识星球（精品社区）** | <img src="/img/community/zsxq.jpg" alt="AgenticCPS 知识星球" width="180" style="border-radius:10px;" /> | 付费精品社区：完整从零部署实战、核心源码深度解析、一人公司 CPS 创业与 Vibe Coding 案例分享、专属优先答疑 |
+| **微信技术交流群** | <img src="/img/community/wechat-group.jpg" alt="微信技术交流群" width="180" style="border-radius:10px;" /> | 免费技术交流、版本发布动态、日常部署排错与功能建议探讨 |
+| **添加群主微信** | <img src="/img/community/wechat-owner.png" alt="群主微信" width="180" style="border-radius:10px;" /> | 群二维码过期进群、商务合作、广告投放、资源互换或定制需求，请备注：`进技术交流群` / `广告合作` / `资源互换` |
 
 ---
 
 ## 二、代码仓库与参与贡献
 
-AgenticCPS 在以下三大平台同步托管，欢迎点亮 ⭐ **Star** 支持项目持续迭代：
+可从以下仓库查看源码和提交记录。
 
 - **GitHub 主仓库**：[https://github.com/zhuangpengLI/AgenticCPS](https://github.com/zhuangpengLI/AgenticCPS)
 - **Gitee 国内高速镜像**：[https://gitee.com/zhuangpengli/AgenticCPS](https://gitee.com/zhuangpengli/AgenticCPS)

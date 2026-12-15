@@ -1,4 +1,9 @@
-# ⚡ AI 编程与 Vibe Coding 协作范式
+---
+title: AI 编程与协作指南
+description: 面向二次开发的目录定位、需求描述和测试方法，涵盖供应商适配、导购工具和页面修复。
+---
+
+# AI 编程与协作指南 {#⚡-ai-编程与-vibe-coding-协作范式}
 
 AgenticCPS 从工程架构、文档组织到自动化测试，天然为 **AI 编程（AI-Assisted Coding）** 与 **Vibe Coding（一人公司高频迭代）** 而设计。哪怕你只有一个人，也能依靠清晰的仓库边界与 AI 编码代理（Codex / Antigravity / Claude Code / Cursor），以可审计、可回滚的方式持续演进复杂业务。
 

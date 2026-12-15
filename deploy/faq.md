@@ -1,4 +1,9 @@
-# ❓ 常见排错指南 (FAQ)
+---
+title: 常见问题与排错
+description: 按症状排查部署启动、联盟授权、转链、订单归属与 MCP 接入问题。
+---
+
+# 常见问题与排错 {#❓-常见排错指南-faq}
 
 汇总新手部署、平台转链、订单归因与 MCP 接入过程中最常见的典型问题与排查路径。
 
@@ -12,7 +17,7 @@
 
 ### Q2：Docker 启动后端报错 MySQL / Redis 鉴权失败
 - **原因**：首次初始化 MySQL 数据卷后再次修改了 `docker.env` 里的密码，旧数据卷不会重新执行密码初始化。
-- **解决**：如为全新测试环境，执行 `docker compose down -v` 清理旧卷后重新 `bash deploy.sh`；生产环境请直接登录 MySQL 手动 `ALTER USER` 与 `docker.env` 保持一致。
+- **解决**：先核对数据卷、数据库账户与当前环境配置。保留已有数据和备份，按运维变更流程同步配置，再检查后端连接日志。
 
 ### Q3：AI 对话或 MCP `/sse` 连接在 60 秒后自动断开或输出卡顿
 - **原因**：前端反向代理 Nginx 默认开启了 `proxy_buffering on` 且 `proxy_read_timeout 60s`。
@@ -48,7 +53,7 @@
 - **解决**：AgenticCPS 严禁信任模型传入的身份参数，身份上下文必须由服务端登录 JWT 或经签名验真的信封注入 `ToolContext`。详见 [AI 安全边界与风控红线](/ai/security-boundaries)。
 
 ### Q8：为什么在 AI 聊天角色里绑定不了 `cps_create_token_exchange`？
-- **原因**：这是系统**刻意设计的资金红线**。AI 对话域资产严格只读，禁止模型直接触发返利扣减、提现或无保护 Token 兑换，请在前端引导用户跳转至确定性兑换 UI 页面完成操作。
+- **处理原则**：此工具登记为资产写入，源码仍有提交路径。务必从对话角色和可发现的工具中排除，兑换由用户在专用页面确认。见[部署核对清单](/ai/security-boundaries)。
 
 ### Q9：Windows 下编辑或导入 SQL / Markdown 出现中文乱码
 - **原因**：Windows PowerShell 5.1 的默认 `Get-Content` / `Set-Content` 在未指定 UTF-8 时容易破坏中文编码。

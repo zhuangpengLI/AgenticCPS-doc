@@ -1,108 +1,26 @@
 <template>
   <div class="cps-pricing-wrapper">
-    <!-- 三档版本价格卡片 -->
     <div v-if="showCards" class="cps-plan-grid">
-      <!-- 开源社区版 -->
-      <div class="cps-plan-card">
-        <div class="cps-plan-head">
-          <div class="cps-plan-badge community">个人学习 · 开源体验</div>
-          <h3>开源社区版</h3>
-          <p class="cps-plan-desc">适合个人开发者学习架构、技术研究与非商业原型评估</p>
-        </div>
-        <div class="cps-plan-price">
-          <span class="price-main">¥0</span>
-          <span class="price-unit">/ 永久免费</span>
-        </div>
-        <div class="cps-plan-notice warn">
-          ⚠️ 仅限个人学习与技术研究，<strong>不可商用</strong>
-        </div>
-        <ul class="cps-plan-list">
-          <li><span class="ic ok">✓</span> 全套前后端开源源码（Java 25 + Vue 3.5 + UniApp）</li>
-          <li><span class="ic ok">✓</span> 8 大平台 × 5 大供应商双通道与返利工具箱</li>
-          <li><span class="ic ok">✓</span> 6 级返利、分销、可信归因与资金安全台账</li>
-          <li><span class="ic ok">✓</span> Spring AI 2.0 能力中心、24 模型与 25 MCP Tools</li>
-          <li><span class="ic ok">✓</span> 开源仓库 Issue 反馈与免费微信技术交流群</li>
-          <li class="muted"><span class="ic no">✗</span> 不可用于公网商业运营与盈利变现</li>
-          <li class="muted"><span class="ic no">✗</span> 不可闭源分发，须保留官方版权与协议声明</li>
+      <article v-for="(plan, index) in plans" :key="plan.name" class="cps-plan-card" :class="{ featured: plan.recommended }">
+        <h3>{{ plan.name }} <small v-if="plan.recommended">运营推荐</small></h3>
+        <p>{{ plan.description }}</p>
+        <strong class="cps-plan-price">{{ plan.price }}</strong>
+        <ul>
+          <li v-for="benefit in plan.benefits" :key="benefit">{{ benefit }}</li>
         </ul>
-        <div class="cps-plan-actions">
-          <a
-            class="cps-plan-btn secondary"
-            href="https://github.com/zhuangpengLI/AgenticCPS"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            ⭐ 获取开源源码
-          </a>
-          <a class="cps-plan-sublink" href="#feature-matrix">查看完整 {{ totalCount }} 项功能对比 ↓</a>
-        </div>
-      </div>
-
-      <!-- 商业授权版（主推） -->
-      <div class="cps-plan-card featured">
-        <div class="cps-plan-ribbon">🔥 站长推荐 · 性价比首选</div>
-        <div class="cps-plan-head">
-          <div class="cps-plan-badge pro">正式商用 · 闭源二开</div>
-          <h3>商业授权版</h3>
-          <p class="cps-plan-desc">面向一人公司、返利运营团队与中小 AI 导购创业项目</p>
-        </div>
-        <div class="cps-plan-price">
-          <span class="price-main highlight">¥888</span>
-          <span class="price-unit">/ 年</span>
-        </div>
-        <div class="cps-plan-notice good">
-          💡 折合低至 <strong>¥2.4 / 天</strong> · 零佣金抽成 · 私有化独立部署
-        </div>
-        <ul class="cps-plan-list">
-          <li><span class="ic ok">✓</span> <strong>包含开源社区版全部 10 大业务模块能力</strong></li>
-          <li><span class="ic ok">✓</span> <strong>正式商业运营授权</strong>（允许公网商用与盈利变现）</li>
-          <li><span class="ic ok">✓</span> <strong>闭源二次开发授权</strong>（免除 AGPL-3.0 传染开源义务）</li>
-          <li><span class="ic ok">✓</span> <strong>允许去除官方版权标识</strong>，自由定制品牌 Logo 与界面</li>
-          <li><span class="ic ok">✓</span> 授权期内持续同步主线版本更新、接口适配与安全补丁</li>
-          <li><span class="ic ok">✓</span> 部署排错协助 + 优先技术答疑 + 知识星球实战资料指引</li>
-          <li><span class="ic ok">✓</span> 支持开具正规软件服务发票，数据与收益 100% 自主掌控</li>
-        </ul>
-        <div class="cps-plan-actions">
-          <a class="cps-plan-btn primary" href="#contact-sales">💬 联系客服开通商业版</a>
-          <a class="cps-plan-sublink" href="#feature-matrix">查看完整 {{ totalCount }} 项功能对比 ↓</a>
-        </div>
-      </div>
-
-      <!-- 企业旗舰 / 买断定制版 -->
-      <div class="cps-plan-card enterprise">
-        <div class="cps-plan-head">
-          <div class="cps-plan-badge ent">源码买断 · 企业定制</div>
-          <h3>企业旗舰 / 买断版</h3>
-          <p class="cps-plan-desc">面向规模化企业、MCN 机构与需要专属定制交付的团队</p>
-        </div>
-        <div class="cps-plan-price">
-          <span class="price-main custom">咨询客服</span>
-          <span class="price-unit">/ 买断或按需报价</span>
-        </div>
-        <div class="cps-plan-notice ent">
-          🏢 支持 <strong>一次性源码永久买断</strong> 或按里程碑深度定制开发
-        </div>
-        <ul class="cps-plan-list">
-          <li><span class="ic ok">✓</span> <strong>包含商业授权版全部权益与全量源码交付</strong></li>
-          <li><span class="ic ok">✓</span> <strong>源码永久商业买断授权</strong>（无续费顾虑，支持多主体/多域名）</li>
-          <li><span class="ic ok">✓</span> <strong>专属定制开发</strong>（AI 购物 Agent、新电商平台适配器等）</li>
-          <li><span class="ic ok">✓</span> <strong>行业 App / 小程序模板定制</strong>（商家版、物业版、私域商城等）</li>
-          <li><span class="ic ok">✓</span> 生产高可用架构调优、安全基线审查与压测支持</li>
-          <li><span class="ic ok">✓</span> 1 对 1 专属架构师对接、团队源码培训与企业级 SLA 保障</li>
-          <li><span class="ic ok">✓</span> 签署正式商业授权/定制合同，支持对公转账与增值税专票</li>
-        </ul>
-        <div class="cps-plan-actions">
-          <a class="cps-plan-btn gold" href="#contact-sales">🤝 咨询买断与企业定制</a>
-          <a class="cps-plan-sublink" href="#custom-services">查看定制与增值服务 ↓</a>
-        </div>
-      </div>
+        <a v-if="index === 0" class="cps-plan-btn" :href="SITE_META.repos.github" target="_blank" rel="noopener noreferrer">{{ plan.action }}</a>
+        <a v-else class="cps-plan-btn" href="#contact-sales">{{ plan.action }}</a>
+        <a class="cps-plan-sublink" :href="plan.custom ? '#custom-services' : '#feature-matrix'">
+          {{ plan.custom ? '了解定制服务' : '对比全部权益' }} ↓
+        </a>
+      </article>
     </div>
 
     <!-- 完整功能与版本对比矩阵 -->
     <div id="feature-matrix" class="cps-tool-card">
       <div class="cps-tool-header">
         <div class="cps-tool-title">
-          <span>📋 {{ matrixTitle }}</span>
+          <span>{{ matrixTitle }}</span>
           <span class="cps-tool-badge">{{ categories.length }} 大类 · {{ totalCount }} 项功能</span>
           <span v-if="onlyDiff" class="cps-tool-badge gold">仅看版本差异</span>
         </div>
@@ -113,7 +31,8 @@
           </label>
           <input
             v-model="keyword"
-            type="text"
+            type="search"
+            aria-label="查找功能、平台或说明"
             placeholder="搜索功能名称、平台或说明..."
             class="matrix-search"
           />
@@ -125,6 +44,7 @@
         <div class="cat-pills">
           <button
             class="chip"
+            :aria-pressed="activeCategory === 'all'"
             :class="{ active: activeCategory === 'all' }"
             @click="activeCategory = 'all'"
           >
@@ -134,36 +54,29 @@
             v-for="cat in categories"
             :key="cat.id"
             class="chip"
+            :aria-pressed="activeCategory === cat.id"
             :class="{ active: activeCategory === cat.id }"
             @click="activeCategory = cat.id"
           >
-            {{ cat.icon }} {{ cat.name }} ({{ cat.items.length }})
+            {{ cat.name }} ({{ cat.items.length }})
           </button>
         </div>
 
         <div class="matrix-tip-bar">
-          <span>💡 提示：鼠标悬停或点击任意功能项右侧的 <span class="q-badge-inline">?</span> 图标，可展开该功能的场景说明与技术要点。</span>
-          <span class="match-count">当前展示 <strong>{{ matchedCount }}</strong> / {{ totalCount }} 项</span>
+          <span>点击功能旁的 <span class="q-badge-inline">?</span> 查看说明。</span>
+          <span class="match-count" aria-live="polite">当前展示 <strong>{{ matchedCount }}</strong> / {{ totalCount }} 项</span>
         </div>
 
         <!-- 分类对比表 -->
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="版本对照表，可横向滚动">
           <table class="f-table">
             <thead>
               <tr>
                 <th style="width: 150px;">功能分类</th>
                 <th style="min-width: 210px;">功能项与详细说明</th>
-                <th class="col-plan">
-                  <div>开源社区版</div>
-                  <div class="th-sub">¥0 · 不可商用</div>
-                </th>
-                <th class="col-plan col-pro">
-                  <div>商业授权版</div>
-                  <div class="th-sub">¥888 / 年</div>
-                </th>
-                <th class="col-plan">
-                  <div>企业旗舰 / 买断版</div>
-                  <div class="th-sub">咨询客服</div>
+                <th v-for="plan in plans" :key="plan.name" class="col-plan" :class="{ 'col-pro': plan.recommended }">
+                  <div>{{ plan.name }}</div>
+                  <div class="th-sub">{{ plan.price }}</div>
                 </th>
               </tr>
             </thead>
@@ -179,7 +92,6 @@
                     :rowspan="group.items.length"
                     class="cat-cell"
                   >
-                    <div class="cat-icon">{{ group.icon }}</div>
                     <div class="cat-name">{{ group.name }}</div>
                     <div class="cat-count">{{ group.items.length }} 项能力</div>
                   </td>
@@ -191,6 +103,7 @@
                         v-if="item.tip"
                         type="button"
                         class="q-btn"
+                        :aria-expanded="openTipId === item.id"
                         :title="item.tip"
                         :aria-label="item.tip"
                         @click="toggleTip(item.id)"
@@ -214,6 +127,11 @@
                     </span>
                   </td>
                   <td class="col-plan">
+                    <span class="status-cell" :class="cellClass(item.buyout ?? item.enterprise)">
+                      {{ cellLabel(item.buyout ?? item.enterprise) }}
+                    </span>
+                  </td>
+                  <td class="col-plan">
                     <span class="status-cell" :class="cellClass(item.enterprise)">
                       {{ cellLabel(item.enterprise) }}
                     </span>
@@ -221,7 +139,7 @@
                 </tr>
               </template>
               <tr v-if="filteredGroups.length === 0">
-                <td colspan="5" class="empty-row">
+                <td colspan="6" class="empty-row">
                   未匹配到符合条件的功能项，请清空关键词或切换分类查看。
                 </td>
               </tr>
@@ -230,7 +148,9 @@
         </div>
 
         <div class="matrix-footnote">
-          说明：开源社区版包含完整核心业务与 AI 模块源码，供个人学习、技术研究与非商业演示使用（不可商用）；商业授权版（¥888/年）与企业旗舰/买断版在全套功能基础上，提供合规商用授权、闭源二开权利、去版权、持续更新护航与专属定制交付。
+          对比表列出软件模块和本站销售政策。上游账号资格、平台权限及模型费用请另行确认。
+          买断与定制的服务范围以合同为准。社区版商用表述有差异，请查看
+          <a :href="withBase('/community/license.html#differences')">仓库与本站的授权说明</a>。
         </div>
       </div>
     </div>
@@ -239,6 +159,9 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { withBase } from 'vitepress'
+import { SITE_META } from '../../site-meta'
+import { plans } from '../../plans'
 
 withDefaults(
   defineProps<{
@@ -261,12 +184,12 @@ interface FeatureItem {
   tag?: string
   community: CellValue
   commercial: CellValue
+  buyout?: CellValue
   enterprise: CellValue
 }
 
 interface FeatureCategory {
   id: string
-  icon: string
   name: string
   items: FeatureItem[]
 }
@@ -283,14 +206,13 @@ function toggleTip(id: string) {
 const categories: FeatureCategory[] = [
   {
     id: 'platforms',
-    icon: '🔌',
     name: '电商与本地生活渠道',
     items: [
       {
         id: 'p-taobao',
         name: '淘宝 / 天猫联盟',
-        desc: '支持 TOP 官方直连与大淘客/好单库/订单侠聚合接入',
-        tip: '覆盖商品搜索、淘口令解析、高佣转链、官方活动与增量订单同步，支持 RID/SID 归因。',
+        desc: '淘宝联盟商品检索、淘口令与推广链接',
+        tip: '需要分别确认官方或聚合账号的商品权限、转链权限与查单范围。',
         community: true,
         commercial: true,
         enterprise: true
@@ -298,8 +220,8 @@ const categories: FeatureCategory[] = [
       {
         id: 'p-jd',
         name: '京东联盟',
-        desc: '支持 JOS 官方直连（三模式转链+远程 PID）与三家聚合商',
-        tip: '包含京粉精选、查券比价、官方活动拉取、礼金与明细订单同步，成长期可平滑切官方直连。',
+        desc: '京东商品、推广链接与订单查询适配',
+        tip: '按京东账号模式检查订单权限。搜索成功无法证明能查询指定推广位的订单。',
         community: true,
         commercial: true,
         enterprise: true
@@ -307,8 +229,8 @@ const categories: FeatureCategory[] = [
       {
         id: 'p-pdd',
         name: '拼多多多多客',
-        desc: '支持官方 DDK 直连与大淘客/好单库/订单侠免保证金通道',
-        tip: '个人冷启动无需企业营业执照与高额保证金，先走聚合商跑通，成长期热切官方直连。',
+        desc: '多多进宝商品与推广链接适配',
+        tip: '根据平台、媒体类型与供应商核实资质及费用，免保证金并非通用条件。',
         community: true,
         commercial: true,
         enterprise: true
@@ -316,8 +238,8 @@ const categories: FeatureCategory[] = [
       {
         id: 'p-vip',
         name: '唯品会品牌特卖',
-        desc: '内置 VOP 2.0 官方 SDK，同时兼容好单库/订单侠聚合',
-        tip: '免软著免保证金，适合品牌折扣与高客单女装美妆类目推广。',
+        desc: '唯品会品牌商品与推广链接适配',
+        tip: '按所选通道核对商品标识、授权范围及订单返回字段。',
         community: true,
         commercial: true,
         enterprise: true
@@ -325,8 +247,8 @@ const categories: FeatureCategory[] = [
       {
         id: 'p-douyin',
         name: '抖音电商（百应 / 穿山甲）',
-        desc: '支持抖音百应官方直连与低门槛穿山甲（CSJ）电商联盟',
-        tip: '支持抖音商品检索、高佣转链/抖口令、28733 协议订单明细与官方活动接口。',
+        desc: '抖音商品与推广场景适配',
+        tip: '百应与穿山甲分别申请权限，需单独核对各自的可用接口。',
         community: true,
         commercial: true,
         enterprise: true
@@ -334,8 +256,8 @@ const categories: FeatureCategory[] = [
       {
         id: 'p-meituan',
         name: '美团联盟本地生活',
-        desc: '覆盖外卖、闪购与到店吃喝玩乐，兼容 Shepherd 官方与聚推客',
-        tip: '支持外卖红包、团购会场自动转链、小程序唤起及高频复购场景。',
+        desc: '美团本地生活与会场推广适配',
+        tip: '外卖、团购与到店场景的授权和订单字段可能不同。',
         community: true,
         commercial: true,
         enterprise: true
@@ -343,26 +265,26 @@ const categories: FeatureCategory[] = [
       {
         id: 'p-eleme',
         name: '淘宝闪购 / 饿了么',
-        desc: '官方 TOP 直连与好单库/聚推客容灾备份，支持 SID 归因',
-        tip: '自动同步淘宝闪购/饿了么官方活动卡片并生成会员专属归因推广链接。',
+        desc: '本地生活活动与推广入口',
+        tip: '按账号验证会场、推广链接和回传的归因标识。',
         community: true,
         commercial: true,
         enterprise: true
       },
       {
         id: 'p-didi',
-        name: '滴滴出行（仓内 DUnion SDK）',
-        desc: '内置加固 DUnion Java SDK，覆盖打车、加油与代驾活动',
-        tip: '支持 H5/小程序路径/海报转链、订单同步与后台归因诊断；全平台商品搜券自动跳过。',
+        name: '滴滴出行',
+        desc: '出行活动与推广入口',
+        tip: '按实际授权验证跳转路径、订单同步和会员归属。',
         community: true,
         commercial: true,
         enterprise: true
       },
       {
         id: 'p-dual',
-        name: '5 大聚合商双通道与主备热切换',
-        desc: '大淘客/好单库/订单侠/聚推客/穿山甲与官方直连自由编排',
-        tip: '平台适配器与供应商客户端双层解耦，单通道限流或波动时自动兜底补量，保障业务连续性。',
+        name: '多供应商配置与切换',
+        desc: '大淘客、好单库、订单侠、聚推客与穿山甲适配',
+        tip: '平台覆盖与可用能力因供应商而异，切换后应复查历史订单。',
         tag: '核心架构',
         community: true,
         commercial: true,
@@ -372,7 +294,6 @@ const categories: FeatureCategory[] = [
   },
   {
     id: 'onboarding',
-    icon: '⚙️',
     name: '平台配置与接入治理',
     items: [
       {
@@ -396,8 +317,8 @@ const categories: FeatureCategory[] = [
       {
         id: 'o-hot',
         name: '热发布与事务级缓存失效',
-        desc: '主备通道切换后秒级生效，无需重启后端服务',
-        tip: '发布动作绑定数据库事务并自动清理多租户缓存，确保集群路由状态一致。',
+        desc: '发布供应商配置后刷新缓存并复查路由',
+        tip: '多实例部署需检查各节点配置版本，换通道后分别验证商品、转链与订单。',
         community: true,
         commercial: true,
         enterprise: true
@@ -415,7 +336,7 @@ const categories: FeatureCategory[] = [
         id: 'o-secret',
         name: '凭证加密存储与密钥中间脱敏',
         desc: 'AppSecret / AuthToken 加密落库，后台展示自动打码',
-        tip: '使用 EncryptTypeHandler 落库保护，编辑留空默认保留原密钥且绝不输出明文日志。',
+        tip: '检查部署环境的加密配置和响应字段，分享配置截图时遮盖凭证。',
         community: true,
         commercial: true,
         enterprise: true
@@ -424,7 +345,6 @@ const categories: FeatureCategory[] = [
   },
   {
     id: 'toolbox',
-    icon: '🧰',
     name: '搜券比价与返利工具箱',
     items: [
       {
@@ -486,7 +406,7 @@ const categories: FeatureCategory[] = [
         id: 't-gift',
         name: '淘礼金运营计划测算',
         desc: '支持淘礼金预算测算与活动计划编排',
-        tip: '默认严格走计划测算流程，不直接触发无确认资金发放，杜绝误发资损。',
+        tip: '默认严格走计划测算流程，不直接触发无确认资金发放，降低误发风险。',
         community: true,
         commercial: true,
         enterprise: true
@@ -495,7 +415,7 @@ const categories: FeatureCategory[] = [
         id: 't-handoff',
         name: 'CPS → AI 推广草稿一键联动',
         desc: '工具箱或选品页一键推送商品卖点至 AI 写作生成带货文案',
-        tip: '通过 ai-handoff 自动带入券后价与推广链接，秒出微信群、朋友圈、小红书种草文案。',
+        tip: '通过 ai-handoff 自动带入券后价与推广链接，生成多渠道推广草稿，发布前需复核。',
         tag: 'AI 提效',
         community: true,
         commercial: true,
@@ -505,7 +425,6 @@ const categories: FeatureCategory[] = [
   },
   {
     id: 'selection',
-    icon: '🎯',
     name: '活动中心、选品与增长',
     items: [
       {
@@ -539,7 +458,7 @@ const categories: FeatureCategory[] = [
         id: 's-resonance',
         name: '多来源共振爆品发现',
         desc: '交叉比对综合榜、销量榜、高佣榜、2 小时热销与全天热销',
-        tip: '对应 cps_find_resonance_goods，快速锁定真正起量的全网爆款。',
+        tip: '对应 cps_find_resonance_goods，用于比较不同榜单的候选商品。',
         community: true,
         commercial: true,
         enterprise: true
@@ -575,7 +494,6 @@ const categories: FeatureCategory[] = [
   },
   {
     id: 'rebate',
-    icon: '💰',
     name: '返利规则与推广分销',
     items: [
       {
@@ -619,7 +537,7 @@ const categories: FeatureCategory[] = [
         id: 'r-cent',
         name: '全链路按“分”整数核算',
         desc: '所有佣金、返利、冻结与提现金额以整数分运算与落库',
-        tip: '从根源消除浮点数精度漂移和四舍五入对账差错。',
+        tip: '分账核对应同时检查取整规则和尾差归属。',
         community: true,
         commercial: true,
         enterprise: true
@@ -637,7 +555,6 @@ const categories: FeatureCategory[] = [
   },
   {
     id: 'safety',
-    icon: '🛡️',
     name: '订单归因与资金安全',
     items: [
       {
@@ -690,7 +607,7 @@ const categories: FeatureCategory[] = [
         id: 'f-withdraw',
         name: '会员提现账户管理与风控审批',
         desc: '提现申请先冻结 AVAILABLE 余额并过风控规则，打款确认扣减、驳回自动解冻',
-        tip: '支持提现门槛、手续费策略与多状态追踪，杜绝重复打款。',
+        tip: '支持提现门槛、手续费策略与多状态追踪，付款后核对支付结果。',
         community: true,
         commercial: true,
         enterprise: true
@@ -699,7 +616,7 @@ const categories: FeatureCategory[] = [
         id: 'f-migration',
         name: '资产迁移十类预检门禁',
         desc: '老账户迁移 V2 统一台账前按租户自动执行十类一致性风险预检',
-        tip: '覆盖重复键、NULL 对账、孤儿流水等核验，确保期初余额 100% 账实相符。',
+        tip: '覆盖重复键、NULL 对账、孤儿流水等核验，核对期初余额差异。',
         community: true,
         commercial: true,
         enterprise: true
@@ -708,7 +625,7 @@ const categories: FeatureCategory[] = [
         id: 'f-auth',
         name: '服务端可信身份上下文防越权',
         desc: '会员端接口强制取服务端登录态，彻底忽略客户端传参 memberId/userId',
-        tip: '结合全库 tenant_id 多租户隔离，杜绝水平越权查账或伪造身份转链。',
+        tip: '结合全库 tenant_id 多租户隔离，需按租户和角色验证可见范围。',
         community: true,
         commercial: true,
         enterprise: true
@@ -717,12 +634,11 @@ const categories: FeatureCategory[] = [
   },
   {
     id: 'ai-center',
-    icon: '🧠',
-    name: 'AI 能力中心与 24 模型',
+    name: 'AI 能力中心与模型接入',
     items: [
       {
         id: 'a-models',
-        name: '24 个国内外主流 AI 模型统一接入',
+        name: '多家模型服务统一接入',
         desc: '覆盖通义千问、DeepSeek、豆包、混元、硅基流动、OpenAI、Claude、Gemini、Ollama 等',
         tip: '基于 Spring AI 2.0.1 与 AiModelFactory 统一调度，支持本地离线模型与云端 API 混用。',
         tag: '24 平台',
@@ -797,7 +713,6 @@ const categories: FeatureCategory[] = [
   },
   {
     id: 'multimodal',
-    icon: '🎬',
     name: '多模态创作与 AI 导购',
     items: [
       {
@@ -849,14 +764,13 @@ const categories: FeatureCategory[] = [
   },
   {
     id: 'mcp',
-    icon: '🤖',
     name: 'MCP 协议与 Agentic 生态',
     items: [
       {
         id: 'c-server',
-        name: '内置 CPS MCP Server（25 个结构化工具）',
-        desc: '暴露 /sse 端点，支持 Claude / Cursor / Codex 及自研 Agent 原生接入',
-        tip: '覆盖搜券、比价、选品、转链、CPX 任务与只读余额查询等 25 个分级工具。',
+        name: '内置 CPS MCP Server',
+        desc: '配置 MCP 客户端，按授权范围提供工具',
+        tip: '覆盖搜券、比价、选品、转链、CPX 任务与只读余额查询，按角色配置可用工具。',
         tag: 'AI 原生',
         community: true,
         commercial: true,
@@ -883,17 +797,17 @@ const categories: FeatureCategory[] = [
       {
         id: 'c-redline',
         name: 'AI 对话零资产变更安全红线',
-        desc: '对话内资产域工具严格只读，真实扣款/提现/兑换只能经确定性 UI 与 Saga 执行',
-        tip: '从架构底层杜绝大模型幻觉触发非法提现或余额篡改。',
+        desc: '对话仅允许只读查询资产。提现与兑换应由用户在专用页面发起',
+        tip: '上线前排除资产写入工具，并验证对话角色与网关授权范围。',
         community: true,
         commercial: true,
         enterprise: true
       },
       {
         id: 'c-openapi',
-        name: '标准化 OpenAPI（6 请求头 HMAC + 幂等）',
-        desc: '供外部商城、社区或三方系统低耦合接入商品、归因与事件上报',
-        tip: '强制校验 X-App-Id、X-Tenant-Id、X-Timestamp、X-Nonce、X-Idempotency-Key 与 X-Signature。',
+        name: 'CPX OpenAPI 签名与事件上报',
+        desc: '供获授权的业务服务端上报曝光、点击、线索或转化事件',
+        tip: '根据开发者中心的接口说明准备签名字段，避免把内部管理接口作为合作方接口。',
         community: true,
         commercial: true,
         enterprise: true
@@ -911,7 +825,6 @@ const categories: FeatureCategory[] = [
   },
   {
     id: 'platform-ops',
-    icon: '🚀',
     name: '三端一体与部署运维',
     items: [
       {
@@ -953,8 +866,8 @@ const categories: FeatureCategory[] = [
       {
         id: 'd-docker',
         name: 'Docker Compose 一键打包与部署套件',
-        desc: '支持 Windows/Linux/macOS 生成离线归集包，2C4G 服务器即可一键拉起',
-        tip: '内置 MySQL 8、Redis、后端与前后端 Nginx 编排脚本，10 分钟跑通。',
+        desc: '提供部署编排与离线归集方案，容量按实际负载评估',
+        tip: '先检查数据库、缓存、后端和前端代理的连接。',
         community: true,
         commercial: true,
         enterprise: true
@@ -963,7 +876,6 @@ const categories: FeatureCategory[] = [
   },
   {
     id: 'licensing',
-    icon: '👑',
     name: '商业授权、服务与定制',
     items: [
       {
@@ -979,7 +891,7 @@ const categories: FeatureCategory[] = [
         id: 'l-commercial',
         name: '正式商业运营授权（公网商用盈利）',
         desc: '允许对外上线返利商城、AI 导购、私域变现或企业内部正式生产运营',
-        tip: '开源社区版明确不可商用；正式上线盈利或商业化运营须获取商业授权版或买断版授权。',
+        tip: '本站商业政策标注社区版不可商用。仓库 README 有不同说明，详见授权差异。',
         tag: '核心差异',
         community: false,
         commercial: true,
@@ -987,8 +899,8 @@ const categories: FeatureCategory[] = [
       },
       {
         id: 'l-closed',
-        name: '闭源二次开发权（免除 AGPL 传染）',
-        desc: '二次开发代码无需对外开源，保护自身商业逻辑与定制资产',
+        name: '闭源二次开发授权',
+        desc: '可按商业授权范围闭源二次开发',
         tip: '获得书面/电子商业授权后，可安全进行闭源定制与自有品牌运营。',
         tag: '核心差异',
         community: false,
@@ -999,14 +911,14 @@ const categories: FeatureCategory[] = [
         id: 'l-whitelabel',
         name: '去除官方版权标识与品牌 OEM 定制',
         desc: '允许替换页脚版权、系统名称、Logo 与移动端品牌视觉',
-        tip: '开源版须保留原始版权与协议声明；商业版与旗舰版可完全替换为自有品牌。',
+        tip: '开源版须保留原始版权与协议声明；商业版与定制版可完全替换为自有品牌。',
         community: false,
         commercial: true,
         enterprise: true
       },
       {
         id: 'l-zero-fee',
-        name: '零平台佣金抽成 · 100% 数据主权',
+        name: '零平台佣金抽成与自主管理数据',
         desc: '独立私有化部署在自有服务器，联盟佣金与会员数据全归己有',
         tip: '区别于按单抽成或收技术服务费的托管 SaaS，业务起量后无额外分成负担。',
         community: '仅非商用',
@@ -1017,19 +929,21 @@ const categories: FeatureCategory[] = [
         id: 'l-updates',
         name: '主线版本更新与上游接口适配同步',
         desc: '获取持续迭代的新特性、联盟接口变更适配与安全漏洞补丁',
-        tip: '商业版在授权期内享受主线持续更新与升级指引；企业旗舰版支持专属版本升级护航。',
+        tip: '商业版在授权期内享受主线持续更新与升级指引；企业定制版支持专属版本升级护航。',
         community: '公开仓库同步',
         commercial: '授权期内同步',
-        enterprise: '专属升级护航'
+        buyout: '升级范围按约定',
+        enterprise: '可约定专属升级'
       },
       {
         id: 'l-support',
         name: '部署指导与技术支持服务',
         desc: '覆盖服务器环境搭建、通道配置排错与升级迁移支持',
-        tip: '商业版享群主/售后优先响应与部署排错协助；企业旗舰版配 1 对 1 专属架构师与 SLA 保障。',
+        tip: '商业版享群主/售后优先响应与部署排错协助；企业定制版配 1 对 1 专属架构师与 SLA 保障。',
         community: '交流群互助',
         commercial: '优先答疑+部署协助',
-        enterprise: '1对1专属架构师+SLA'
+        buyout: '支持范围按约定',
+        enterprise: '可约定专属架构师与 SLA'
       },
       {
         id: 'l-buyout',
@@ -1038,16 +952,18 @@ const categories: FeatureCategory[] = [
         tip: '商业授权版为单主体按年授权（¥888/年）；需永久买断或多主体部署请咨询客服。',
         community: false,
         commercial: '单主体 / 按年',
-        enterprise: '永久买断 / 多主体'
+        buyout: '永久买断 / 多主体可谈',
+        enterprise: '按合同约定'
       },
       {
         id: 'l-custom',
         name: '专属定制开发、对公合同与增值税发票',
         desc: '支持新平台适配器、AI 购物 Agent、行业 App 模板定制及正式商务签约',
-        tip: '商业版支持开具软件服务发票；企业旗舰版支持对公转账、定制合同、专票与团队源码培训。',
+        tip: '商业版支持开具软件服务发票；企业定制版支持对公转账、定制合同、专票与团队源码培训。',
         community: false,
         commercial: '支持开票',
-        enterprise: '合同+专票+定制交付'
+        buyout: '合同及开票',
+        enterprise: '合同、专票与定制交付'
       }
     ]
   }
@@ -1059,7 +975,8 @@ const totalCount = computed(() =>
 
 function isDiffRow(item: FeatureItem): boolean {
   return !(
-    item.community === item.commercial && item.commercial === item.enterprise
+    item.community === item.commercial && item.commercial === item.enterprise &&
+    (item.buyout === undefined || item.buyout === item.enterprise)
   )
 }
 
@@ -1101,268 +1018,71 @@ function cellClass(val: CellValue): string {
 .cps-pricing-wrapper {
   margin: 20px 0 32px;
 }
+#feature-matrix { scroll-margin-top: calc(var(--vp-nav-height) + 20px); }
 
-/* 三档价格卡片 */
 .cps-plan-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
   margin-bottom: 36px;
-  align-items: stretch;
 }
 
-@media (max-width: 960px) {
-  .cps-plan-grid {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 1080px) {
+  .cps-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
+@media (max-width: 610px) {
+  .cps-plan-grid { grid-template-columns: 1fr; }
+}
 .cps-plan-card {
-  position: relative;
-  border: 1px solid var(--vp-c-border);
+  border: 1px solid var(--vp-c-divider);
   border-radius: 16px;
-  background: var(--vp-c-bg-soft);
-  padding: 26px 22px 22px;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.cps-plan-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--vp-c-brand-1);
-  box-shadow: 0 14px 32px -10px rgba(79, 70, 229, 0.18);
-}
-
-.cps-plan-card.featured {
-  border: 2px solid var(--vp-c-brand-1);
-  background: linear-gradient(180deg, var(--vp-c-brand-soft) 0%, var(--vp-c-bg-soft) 28%);
-  box-shadow: 0 14px 36px -10px rgba(99, 102, 241, 0.26);
-}
-
-.cps-plan-card.enterprise {
-  border-color: var(--cps-gold-bright);
-  background: linear-gradient(180deg, var(--cps-gold-soft) 0%, var(--vp-c-bg-soft) 26%);
-}
-
-.cps-plan-ribbon {
-  position: absolute;
-  top: -13px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 14px;
-  border-radius: 999px;
-  white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
-}
-
-.cps-plan-badge {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-bottom: 10px;
-}
-
-.cps-plan-badge.community {
-  background: var(--vp-c-bg-alt);
-  color: var(--vp-c-text-2);
-  border: 1px solid var(--vp-c-border);
-}
-
-.cps-plan-badge.pro {
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  border: 1px solid var(--vp-c-brand-1);
-}
-
-.cps-plan-badge.ent {
-  background: var(--cps-gold-soft);
-  color: var(--cps-gold);
-  border: 1px solid var(--cps-gold-bright);
-}
-
-.cps-plan-head h3 {
-  margin: 0 0 6px !important;
-  font-size: 21px;
-  font-weight: 800;
-  border: none !important;
-  padding: 0 !important;
-  color: var(--vp-c-text-1);
-}
-
-.cps-plan-desc {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--vp-c-text-2);
-  min-height: 40px;
-}
-
-.cps-plan-price {
-  margin: 18px 0 12px;
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.price-main {
-  font-size: 36px;
-  font-weight: 900;
-  line-height: 1.1;
-  color: var(--vp-c-text-1);
-  letter-spacing: -0.02em;
-}
-
-.price-main.highlight {
-  background: linear-gradient(120deg, #4f46e5, #8b5cf6);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.dark .price-main.highlight {
-  background: linear-gradient(120deg, #818cf8, #c084fc);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.price-main.custom {
-  font-size: 30px;
-  color: var(--cps-gold);
-}
-
-.price-unit {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--vp-c-text-2);
-}
-
-.cps-plan-notice {
-  font-size: 12.5px;
-  line-height: 1.5;
-  padding: 8px 11px;
-  border-radius: 10px;
-  margin-bottom: 16px;
-}
-
-.cps-plan-notice.warn {
-  background: var(--cps-red-soft);
-  color: var(--cps-red);
-}
-
-.cps-plan-notice.good {
-  background: var(--cps-green-soft);
-  color: var(--cps-green);
-}
-
-.cps-plan-notice.ent {
-  background: var(--cps-gold-soft);
-  color: var(--cps-gold);
-}
-
-.cps-plan-list {
-  list-style: none !important;
-  padding: 0 !important;
-  margin: 0 0 22px !important;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.cps-plan-list li {
-  margin: 0 !important;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--vp-c-text-1);
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.cps-plan-list li.muted {
-  color: var(--vp-c-text-3);
-}
-
-.ic {
-  flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 800;
-  margin-top: 2px;
-}
-
-.ic.ok {
-  background: var(--cps-green-soft);
-  color: var(--cps-green);
-}
-
-.ic.no {
-  background: var(--cps-red-soft);
-  color: var(--cps-red);
-}
-
-.cps-plan-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.cps-plan-btn {
-  width: 100%;
-  text-align: center;
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none !important;
-  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
-}
-
-.cps-plan-btn:hover {
-  transform: translateY(-1px);
-  opacity: 0.95;
-}
-
-.cps-plan-btn.primary {
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 65%, #7c3aed 100%);
-  color: #ffffff !important;
-  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
-}
-
-.cps-plan-btn.gold {
-  background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
-  color: #ffffff !important;
-  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
-}
-
-.cps-plan-btn.secondary {
   background: var(--vp-c-bg);
-  color: var(--vp-c-text-1) !important;
-  border: 1px solid var(--vp-c-border);
+  padding: 22px 18px 18px;
+  display: flex;
+  flex-direction: column;
 }
-
-.cps-plan-sublink {
-  font-size: 12.5px;
-  font-weight: 600;
+.cps-plan-card.featured {
+  background: var(--vp-c-brand-soft);
+  border-color: var(--vp-c-brand-1);
+}
+.cps-plan-card h3 {
+  font-size: 18px;
+  margin: 0;
+  line-height: 1.5;
+}
+.cps-plan-card small {
+  font-size: 11px;
   color: var(--vp-c-brand-1);
-  text-decoration: none !important;
+  white-space: nowrap;
 }
-
-.cps-plan-sublink:hover {
-  text-decoration: underline !important;
+.cps-plan-card p, .cps-plan-card li {
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+  font-size: 14px;
 }
+.cps-plan-card p { margin: 8px 0 14px; min-height: 3.2em; }
+.cps-plan-price { font-size: 26px; line-height: 1.4; }
+.cps-plan-card ul { padding-left: 18px; margin: 16px 0 24px; }
+.cps-plan-card li + li { margin-top: 8px; }
+.cps-plan-card li::marker { color: var(--vp-c-brand-1); }
+.cps-plan-btn {
+  display: block;
+  text-align: center;
+  margin-top: auto;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  padding: 11px 8px;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.featured .cps-plan-btn, .cps-plan-btn:hover {
+  background: var(--vp-c-brand-3);
+  color: var(--vp-c-white);
+}
+.cps-plan-sublink { text-align: center; font-size: 13px; margin-top: 10px; text-decoration: none; }
+.cps-plan-sublink:hover { text-decoration: underline; }
 
 /* 矩阵工具栏 */
 .matrix-controls {
@@ -1390,7 +1110,7 @@ function cellClass(val: CellValue): string {
   background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
   font-size: 13px;
-  width: 230px;
+  width: min(230px, 100%);
 }
 
 .cat-pills {
@@ -1417,7 +1137,7 @@ function cellClass(val: CellValue): string {
 }
 
 .chip.active {
-  background: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-3);
   border-color: var(--vp-c-brand-1);
   color: #ffffff;
   font-weight: 600;
@@ -1456,7 +1176,27 @@ function cellClass(val: CellValue): string {
 }
 
 .table-wrap {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: min(70vh, 820px);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+.table-wrap .f-table {
+  display: table;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: visible;
+}
+.f-table thead th { position: sticky; top: 0; z-index: 1; background: var(--vp-c-bg-soft); }
+.f-table .item-cell { min-width: 260px; }
+@media (max-width: 760px) {
+  .cps-plan-card p { min-height: 0; }
+  .cps-pricing-wrapper .cps-tool-body { padding: 12px; }
+  .f-table .cat-cell, .f-table th:first-child { display: none; }
+  .f-table td, .f-table th { padding: 8px; }
+  .f-table .item-cell { min-width: 190px; }
+  .cat-pills { flex-wrap: nowrap; overflow-x: auto; padding: 4px 0; }
+  .chip { flex-shrink: 0; }
 }
 
 .f-table {
@@ -1480,7 +1220,7 @@ function cellClass(val: CellValue): string {
 }
 
 .f-table th.col-pro {
-  background: var(--vp-c-brand-soft) !important;
+  background: var(--vp-c-bg-alt) !important;
   color: var(--vp-c-brand-1);
 }
 
@@ -1509,11 +1249,6 @@ function cellClass(val: CellValue): string {
   vertical-align: top;
   text-align: center;
   padding: 14px 10px !important;
-}
-
-.cat-icon {
-  font-size: 20px;
-  margin-bottom: 4px;
 }
 
 .cat-name {
@@ -1558,8 +1293,8 @@ function cellClass(val: CellValue): string {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 17px;
-  height: 17px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: 1px solid var(--vp-c-brand-1);
   background: var(--vp-c-brand-soft);
@@ -1602,7 +1337,7 @@ function cellClass(val: CellValue): string {
   font-size: 12px;
   padding: 2px 9px;
   border-radius: 999px;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .status-cell.yes {

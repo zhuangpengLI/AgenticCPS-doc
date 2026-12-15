@@ -1,4 +1,9 @@
-# 🏗️ 系统架构与模块地图
+---
+title: 系统架构与模块地图
+description: 了解 Java 后端、管理与会员前端、CPS 适配器和 MCP 的调用关系，按模块定位业务实现。
+---
+
+# 系统架构与模块地图 {#🏗️-系统架构与模块地图}
 
 本文基于仓库最新源码结构（`backend/pom.xml`、`frontend/admin-vue3/package.json` 与 `docs/project-map.md`）整理，帮助你快速建立全局代码与接口心智模型。
 
@@ -50,8 +55,8 @@ AgenticCPS/
 | :--- | :--- | :--- |
 | `/admin-api/**` | `controller/admin` | 管理后台运营与系统管理员，受 RBAC 权限与多租户拦截器保护 |
 | `/app-api/**` | `controller/app` | 会员商城与移动端，**严禁信任请求体 `memberId`/`userId`**，强制从服务端登录上下文获取 |
-| `/openapi/**` | `controller/openapi` | 服务间调用（如 AgenticTokenHub 资金回调、CPX 事件上报），统一校验 **6 个 HMAC 签名与幂等请求头** |
-| `/sse` & `/mcp/message` | `spring-ai-starter-mcp-server-webmvc` | Spring AI 同步 MCP Server（服务名 `cps-mcp-server`），对外暴露 25 个结构化工具 |
+| `/openapi/**` | `controller/openapi` | 服务端对接，按接口鉴权，见 [CPX 签名与可选幂等头](/developer/cpx#signature) |
+| `/sse` & `/mcp/message` | `spring-ai-starter-mcp-server-webmvc` | Spring AI 同步 MCP Server（服务名 `cps-mcp-server`），登记 25 项工具，运行时按授权开放，AI 对话排除资产写入 |
 
 ---
 
@@ -63,7 +68,7 @@ AgenticCPS/
 | `controller/admin` | 平台配置中心、商品广场、返利工具箱、活动中心、选品库、推广位、订单、返利配置、冻结/提现/风控、CPX 任务与看板 |
 | `controller/app` | 会员搜券比价、链接解析与转链、活动推广、我的订单与订单号申领、返利账户查询、返利兑换 Token |
 | `service` | 核心业务编排：商品与转链、活动同步、选品与 AI 推荐、并发订单同步、归因审计、`CpsRebateAssetService` 统一台账、推广员分账与兑换 Saga |
-| `job` | Quartz 定时任务：多供应商增量订单同步、返利结算入账、过期冻结自动解冻、数据统计聚合 |
+| `job` | 应用内定时调度与 Quartz 任务：多供应商增量订单同步、返利结算入账、过期冻结自动解冻、数据统计聚合 |
 | `mcp/tool` | 25 个带风险等级登记（`CpsMcpToolRiskRegistry`）与可信上下文校验的 MCP Tools |
 
 ---

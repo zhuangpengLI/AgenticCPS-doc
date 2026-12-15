@@ -2,8 +2,8 @@
   <div id="rebate-sim" class="cps-tool-card">
     <div class="cps-tool-header">
       <div class="cps-tool-title">
-        <span>💰 6 级返利优先级与推广员分账模拟器</span>
-        <span class="cps-tool-badge gold">按分精确演算</span>
+        <span>6 级返利优先级与推广员分账模拟器</span>
+        <span class="cps-tool-badge gold">本地试算 · 非实际结算</span>
       </div>
       <span class="header-hint">遵循：会员指定平台 → 会员全平台 → 等级指定平台 → 等级全平台 → 平台默认 → 全局默认</span>
     </div>
@@ -14,7 +14,7 @@
           <h4>1. 订单与佣金参数</h4>
           <label class="field">
             <span>商品实付金额（元）</span>
-            <input v-model.number="orderPriceYuan" type="number" min="1" step="1" />
+            <input v-model.number="orderPriceYuan" type="number" min="0.01" step="0.01" />
           </label>
           <label class="field">
             <span>联盟结算佣金率（%）</span>
@@ -66,12 +66,12 @@
           <div class="res-sub">{{ totalCommissionCents }} 分（整数存储）</div>
         </div>
         <div class="res-box highlight">
-          <div class="res-label">会员预计返利（{{ matchedRule?.rate ?? 0 }}%）</div>
+          <div class="res-label">会员预计返利（{{ memberRate / 100 }}%）</div>
           <div class="res-val gold">¥{{ (memberRebateCents / 100).toFixed(2) }}</div>
           <div class="res-sub">{{ memberRebateCents }} 分 · 命中 {{ matchedRule?.label }}</div>
         </div>
         <div class="res-box">
-          <div class="res-label">上级推广员分账（{{ effectivePromoterRate }}%）</div>
+          <div class="res-label">上级推广员分账（{{ promoterRate / 100 }}%）</div>
           <div class="res-val">¥{{ (promoterCents / 100).toFixed(2) }}</div>
           <div class="res-sub">{{ promoterCents }} 分</div>
         </div>
@@ -109,25 +109,23 @@ const rules = reactive([
 
 const matchedRule = computed(() => rules.find((r) => r.enabled) ?? rules[rules.length - 1])
 
+// 金额按分、百分比按基点换算，最后一步才向下取整，避免 1 元 × 29% 少算 1 分。
+function basisPoints(rate: number) {
+  return Math.round(Math.min(100, Math.max(0, Number(rate) || 0)) * 100)
+}
+function share(cents: number, points: number) {
+  return Math.floor(cents * points / 10000)
+}
 const totalCommissionCents = computed(() => {
-  const price = Math.max(0, Number(orderPriceYuan.value) || 0)
-  const rate = Math.max(0, Number(commissionRate.value) || 0)
-  return Math.floor(price * 100 * (rate / 100))
+  const cents = Math.round(Math.max(0, Number(orderPriceYuan.value) || 0) * 100)
+  return share(cents, basisPoints(commissionRate.value))
 })
-
-const memberRebateCents = computed(() => {
-  const r = Math.min(100, Math.max(0, matchedRule.value?.rate ?? 0))
-  return Math.floor(totalCommissionCents.value * (r / 100))
-})
-
-const effectivePromoterRate = computed(() => {
-  const maxRem = Math.max(0, 100 - (matchedRule.value?.rate ?? 0))
-  return Math.min(maxRem, Math.max(0, Number(promoterShareRate.value) || 0))
-})
-
-const promoterCents = computed(() => {
-  return Math.floor(totalCommissionCents.value * (effectivePromoterRate.value / 100))
-})
+const memberRate = computed(() => basisPoints(matchedRule.value.rate))
+const memberRebateCents = computed(() => share(totalCommissionCents.value, memberRate.value))
+const promoterRate = computed(() =>
+  Math.min(10000 - memberRate.value, basisPoints(promoterShareRate.value))
+)
+const promoterCents = computed(() => share(totalCommissionCents.value, promoterRate.value))
 
 const platformKeepCents = computed(() => {
   return Math.max(0, totalCommissionCents.value - memberRebateCents.value - promoterCents.value)
@@ -135,7 +133,7 @@ const platformKeepCents = computed(() => {
 
 const estimatedTokens = computed(() => {
   const rate = Math.max(0, Number(tokenPerYuan.value) || 0)
-  return Math.floor((memberRebateCents.value / 100) * rate)
+  return Math.floor(memberRebateCents.value * rate / 100)
 })
 </script>
 

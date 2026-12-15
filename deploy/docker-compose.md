@@ -1,4 +1,9 @@
-# 🐳 Docker Compose 从零一键部署
+---
+title: Docker Compose 部署
+description: 从构建产物、归集 SQL 到配置环境和检查服务，部署后台与可选的会员商城 H5。
+---
+
+# Docker Compose 部署 {#🐳-docker-compose-从零一键部署}
 
 AgenticCPS 提供**可移植离线归集部署方案**：源码机器负责编译并归集产物，目标生产服务器**只需安装 Docker 与 Docker Compose v2**，上传整份 `backend/script/docker` 目录即可一键拉起 MySQL 8、Redis 6、`qiji-server` 后端与 Nginx 管理端/移动端 H5。
 
@@ -120,3 +125,10 @@ bash deploy.sh down
 ```
 
 启动完成后，默认通过 `http://<服务器IP>:8080` 访问管理后台（前端 Nginx 已自动代理 `/admin-api` 至容器内 `qiji-server:48080`），移动端 H5 通过对应 `/h5/` 路径访问。
+
+## 5. 验收部署结果
+
+1. 核对服务状态与后端启动日志。首次启动时数据库需要完成初始化，已有数据卷请先核实版本。
+2. 用浏览器打开后台，确认登录页及静态资源正常。若已打包商城，再访问 `/h5/` 验证首页。
+3. 如果页面空白，先核对前端归集目录和代理路径。数据库无法连接时查看[常见排错](/deploy/faq)，避免直接删除数据卷。
+4. 进入[平台配置中心](/platforms/onboarding-center)，完成第一个通道的授权验证。

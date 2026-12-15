@@ -1,86 +1,57 @@
 ---
 title: 版本与价格方案
-description: AgenticCPS 版本划分、商业授权价格与 11 大类 76 项完整功能对比矩阵：开源社区版免费（不可商用）、商业授权版 ¥888/年、买断与企业定制咨询客服。
+description: 比较 AgenticCPS 开源社区版、商业授权版、永久买断版和企业定制版的 76 项功能与服务。年度商业授权 ¥888，买断和定制单独报价。
 sidebar: false
+aside: false
+pageClass: pricing-page
 ---
 
-# 💎 版本与价格方案
+# 版本与价格方案 {#💎-版本与价格方案}
 
-AgenticCPS 采用 **「开源免费学习 + 商业透明授权 + 私有化零抽成」** 模式：先通过开源版与在线沙箱零风险完整评估系统能力，确认匹配后再按需选择 **¥888 / 年商业授权版** 或 **永久买断 / 企业定制版**，独立部署在自有服务器，**佣金收益与会员数据 100% 自主掌控**。
+单一主体独立运营可选 **¥888 / 年** 的商业授权版。需要一次性永久授权或专属开发时，可[咨询买断与定制报价](#contact-sales)。
 
-::: tip 流量主扶持计划 · 首期 10 位
-入选后可免费试用平台一年，获得选品、转链和订单复盘指导。[查看试用范围与报名方式](/community/creator-program)
-:::
-
-<div class="cps-demo-banner" style="margin-top: 20px;">
-  <div>
-    <strong style="font-size: 15.5px; color: var(--vp-c-text-1);">🌐 先体验，满意再授权 —— 沙箱环境全模块开放</strong>
-    <div style="font-size: 13px; color: var(--vp-c-text-2); margin-top: 4px;">
-      支持直接体验 PC 管理后台（平台配置五步向导、返利工具箱、AI 选品工作台、AI 能力中心）与移动端 H5 查券返利流程
-    </div>
-  </div>
-  <div class="cps-demo-actions">
-    <a class="cps-btn-pill primary" href="http://106.75.236.70/index" target="_blank" rel="noopener noreferrer">💻 体验管理后台 →</a>
-    <a class="cps-btn-pill secondary" href="http://106.75.236.70/h5/" target="_blank" rel="noopener noreferrer">📱 体验移动端 H5 →</a>
-    <a class="cps-btn-pill secondary" href="#contact-sales">💬 扫码咨询客服</a>
-  </div>
-</div>
-
----
+[在线体验](/community/showcase)　[流量主申请免费试用一年](/community/creator-program#apply)　[比较全部功能](#feature-matrix)　[核对开源与商业授权差异](/community/license#differences)
 
 ## 一、版本套餐与商业授权报价
 
 <FeaturePricingMatrix />
 
----
-
 ## 二、为什么选择 AgenticCPS 私有化商业授权？
 
-相比按单抽成、封闭黑盒或按通道叠加收费的传统商业 SaaS 返利工具，AgenticCPS 商业授权版兼顾 **低成本起步（¥888/年，约 ¥2.4/天）** 与 **完整代码和数据主权**：
-
-| 对比维度 | 传统按年/抽成闭源 SaaS | **AgenticCPS 商业授权版（¥888/年）** |
-| :--- | :--- | :--- |
-| **佣金分成与技术服务费** | 免费版常含技术服务费或通道抽成，起量后成本飙升 | **零平台抽成、零交易服务费**，联盟佣金直达自有账号 |
-| **源码与二次开发自由度** | 黑盒托管，无法修改业务逻辑或接入自研系统 | **全量前后端源码交付**，支持闭源二开与自由品牌定制 |
-| **数据与会员资产主权** | 会员与订单滞留第三方平台，停续费即面临停服风险 | **独立服务器与独立数据库**，会员与资金台账 100% 自主掌控 |
-| **AI 与 MCP 原生能力** | 仅内置固定模板，不支持外部智能体与多模型编排 | **24 AI 模型 + RAG + 工作流 + 25 MCP Tools**，随时对接外部 Agent |
-| **通道切换灵活性** | 强绑定服务商聚合通道，波动时难自主切换 | **8 平台官方直连 + 5 大聚合商主备热切换**，业务零中断 |
-
----
+| 选择前要核对的事项 | 商业授权版包含 | 需要另行准备 |
+| --- | --- | --- |
+| 费用 | 零平台佣金抽成、零交易服务费 | 服务器、域名、短信、支付通道与模型等第三方费用 |
+| 交付 | 前后端源码、闭源二次开发与品牌自定义权 | 超出标准产品的行业功能需单独评估 |
+| 数据 | 自有服务器与独立数据库，会员、订单和台账由你管理 | 明确访问权限、备份与恢复责任 |
+| 平台与模型 | 平台适配、选品、AI 导购与 MCP 工具 | 联盟、聚合商和模型账号由使用方申请并核实权限 |
 
 ## 三、增值与企业定制服务 {#custom-services}
 
-除标准商业授权外，我们围绕 CPS 运营落地与 AI 智能体构建，提供透明可验收的增值与定制交付服务（具体预算与交付周期以双方确认为准）：
+可按需选择以下服务。预算、范围、验收方式与交付周期由双方确认。
 
 <div class="cps-highlights-grid">
   <div class="cps-highlight-card">
-    <div class="cps-highlight-icon">🐳</div>
-    <h4>私有化代部署与环境调优</h4>
-    <p>提供服务器初始化、Docker Compose / 集群部署、HTTPS 证书、MySQL/Redis 调优与 8 大平台通道联调，快速上线不踩坑。</p>
+    <h3>私有化代部署与环境调优</h3>
+    <p>提供服务器初始化、Docker Compose / 集群部署、HTTPS 证书、MySQL/Redis 调优与所需平台的通道联调。</p>
   </div>
   <div class="cps-highlight-card">
-    <div class="cps-highlight-icon">🤖</div>
-    <h4>AI 购物 Agent 深度定制</h4>
+    <h3>AI 购物 Agent 深度定制</h3>
     <p>基于 MCP Server 与 AI 能力中心，按行业场景定制需求澄清、跨平台比价决策、安全归因转链与多渠道导购智能体。</p>
   </div>
   <div class="cps-highlight-card">
-    <div class="cps-highlight-icon">🔌</div>
-    <h4>新电商平台适配器开发</h4>
+    <h3>新电商平台适配器开发</h3>
     <p>严格遵循 <code>CpsPlatformClient</code> 规范，定制接入垂类联盟、海外联盟或自有供应链接口，含契约测试与主备容灾。</p>
   </div>
   <div class="cps-highlight-card">
-    <div class="cps-highlight-icon">📱</div>
-    <h4>行业 App / 小程序模板定制</h4>
+    <h3>行业 App / 小程序模板定制</h3>
     <p>复用 UniApp、多租户与商城底座，按需定制商家版、物业版、本地生活/私域团购等行业专属多端界面与业务流。</p>
   </div>
   <div class="cps-highlight-card">
-    <div class="cps-highlight-icon">🎓</div>
-    <h4>团队源码培训与架构顾问</h4>
+    <h3>团队源码培训与架构顾问</h3>
     <p>面向企业研发团队开展 Java 25 / Spring AI 2.0 / 资金台账与 Vibe Coding 工程规范内训，加速内部自主迭代。</p>
   </div>
   <div class="cps-highlight-card">
-    <div class="cps-highlight-icon">🛡️</div>
-    <h4>企业级 SLA 运维与合规签约</h4>
+    <h3>企业级 SLA 运维与合规签约</h3>
     <p>支持签署正式商业授权/定制开发合同、对公银行转账、开具增值税发票，并约定专属响应时效与升级护航。</p>
   </div>
 </div>
@@ -92,17 +63,17 @@ AgenticCPS 采用 **「开源免费学习 + 商业透明授权 + 私有化零抽
 <div class="cps-steps-grid">
   <div class="cps-step-card">
     <div class="cps-step-num">1</div>
-    <h4>体验评估 & 扫码咨询</h4>
-    <p>先通过在线沙箱或开源版验证业务匹配度，扫码添加客服微信，备注「<strong>商业授权</strong>」或「<strong>买断/企业定制</strong>」。</p>
+    <h3>体验与咨询</h3>
+    <p>通过演示环境或开源版验证需求。演示后台需登录，扫码添加客服微信，备注「<strong>商业授权</strong>」或「<strong>买断/企业定制</strong>」。</p>
   </div>
   <div class="cps-step-card">
     <div class="cps-step-num">2</div>
-    <h4>确认版本 & 签约付款</h4>
+    <h3>签约与付款</h3>
     <p>确认授权主体信息（个人/个体户/企业皆可）与版本周期，支持微信/支付宝在线支付或企业对公转账，按需开具发票。</p>
   </div>
   <div class="cps-step-card">
     <div class="cps-step-num">3</div>
-    <h4>颁发授权 & 交付护航</h4>
+    <h3>授权与交付</h3>
     <p>颁发正式商业授权凭证，开通授权更新通道与优先技术支持，协助完成生产部署、通道自检与正式上线。</p>
   </div>
 </div>
@@ -112,7 +83,7 @@ AgenticCPS 采用 **「开源免费学习 + 商业透明授权 + 私有化零抽
 ## 五、授权规则与常见问题 (FAQ)
 
 ::: details 1. 开源社区版可以免费用于个人学习吗？能否上线接单赚钱？
-**开源社区版永久免费，但仅限个人学习、技术研究与非商业演示，不可用于商业运营。** 如果你计划将系统部署上线开展返利导购、社群发单变现、对外提供服务或进行闭源二次开发，请先购买 **商业授权版（¥888/年）** 或联系客服咨询 **源码买断版**。详见 [协议与商业授权说明](/community/license)。
+本站现行销售政策写明，**开源社区版永久免费，仅限个人学习、技术研究与非商业演示，不可用于商业运营**。源码仓库 README 有不同表述，请先核实[授权差异](/community/license#differences)。 如果你计划将系统部署上线开展返利导购、社群发单变现、对外提供服务或进行闭源二次开发，按本站政策请先办理 **商业授权版（¥888/年）** 或咨询 **源码买断版**。
 :::
 
 ::: details 2. 商业授权版 ¥888/年 包含哪些内容？除了授权费还有其他抽成吗？
@@ -133,29 +104,50 @@ AgenticCPS 采用 **「开源免费学习 + 商业透明授权 + 私有化零抽
 :::
 
 ::: details 6. 没有企业营业执照、软著或拼多多保证金，个人买商业版能跑起来吗？
-**完全可以。** 商业授权版支持个人、工商个体户与企业主体购买。系统内置「**大淘客 + 好单库/订单侠 + 聚推客**」零门槛聚合通道，个人无需软著和保证金即可在 1 天内跑通全平台搜券、批量转链、订单同步与返利结算；后续业务做大后再在平台配置中心一键热切换至官方直连。
+个人、个体工商户和企业均可购买商业授权。联盟和聚合商分别审核接入资格，购买软件不会自动获得官方权限或豁免保证金。建议先查[平台接入矩阵](/platforms/overview#platform-matrix)，再向对应服务商确认。
 :::
 
 ---
 
 ## 六、立即联系客服开通或咨询报价 {#contact-sales}
 
-扫码添加项目负责人/客服微信，备注 **`商业授权`**、**`源码买断`** 或 **`企业定制`**；如需系统深入学习源码与一人公司实战经验，也欢迎同步加入官方知识星球。
+扫码添加项目负责人微信，备注 **商业授权**、**源码买断** 或 **企业定制**。请说明授权主体数量、计划接入的平台、部署环境及定制需求。无需发送真实密钥或会员资料。
 
 <div class="cps-contact-grid">
   <div class="cps-contact-card">
     <img src="/img/community/wechat-owner.png" alt="添加客服微信咨询商业授权与买断" />
-    <strong>🤝 商务与授权客服微信</strong>
+    <strong>商务与授权客服微信</strong>
     <span>商业版 ¥888/年开通、永久买断报价、企业定制、对公合同与开票咨询</span>
   </div>
   <div class="cps-contact-card">
     <img src="/img/community/zsxq.jpg" alt="AgenticCPS 官方知识星球" />
-    <strong>🌟 官方知识星球（精品社区）</strong>
+    <strong>官方知识星球（精品社区）</strong>
     <span>从零部署实战、核心源码拆解、一人公司 CPS 创业与 Vibe Coding 案例</span>
   </div>
   <div class="cps-contact-card">
     <img src="/img/community/wechat-group.jpg" alt="AgenticCPS 微信技术交流群" />
-    <strong>👥 开源技术交流群</strong>
+    <strong>开源技术交流群</strong>
     <span>开源版学习交流、版本发布动态与日常排错互助（过期请先加客服微信）</span>
   </div>
 </div>
+
+<style>
+.pricing-page .VPDoc:not(.has-sidebar) > .container,
+.pricing-page .VPDoc:not(.has-sidebar) > .container > .content {
+  max-width: 1220px;
+}
+.pricing-page .vp-doc .cps-highlights-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pricing-page .vp-doc .cps-highlight-card h3,
+.pricing-page .vp-doc .cps-step-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+@media (max-width: 900px) {
+  .pricing-page .vp-doc .cps-highlights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .pricing-page .vp-doc .cps-highlights-grid { grid-template-columns: 1fr; }
+}
+</style>

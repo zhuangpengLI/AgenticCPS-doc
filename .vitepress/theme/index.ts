@@ -3,6 +3,7 @@ import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import './style.css'
 
+import SiteActions from './components/SiteActions.vue'
 import DocMeta from './components/DocMeta.vue'
 import CommunitySupport from './components/CommunitySupport.vue'
 import PlatformVendorMatrix from './components/PlatformVendorMatrix.vue'
@@ -15,6 +16,10 @@ export default {
   extends: DefaultTheme,
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
+      'nav-bar-content-after': () => h(SiteActions),
+      'nav-screen-content-before': () => h(SiteActions),
+      'layout-bottom': () => h(SiteActions, { rail: true }),
+      'doc-footer-before': () => h(DocMeta, { related: true }),
       'doc-before': () => h(DocMeta),
       'doc-after': () => h(CommunitySupport)
     })

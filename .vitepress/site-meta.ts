@@ -4,9 +4,9 @@
  */
 export const SITE_META = {
   title: 'AgenticCPS',
-  tagline: '面向一人公司和小团队的 AI 原生 CPS 联盟返利与智能导购平台',
+  tagline: '让一个人，也能运营自己的 AI 返利平台。',
   description:
-    '聚合 8 大电商生活平台、5 大第三方聚合供应商、24 个 AI 模型与 25 个 MCP Tools，让运营与 AI Agent 共用一套可审计的返利与导购底座。',
+    '从智能选品到推广转链，从订单归因到返利结算，AgenticCPS 帮你搭建一套属于自己的智能导购与联盟营销系统。',
   /** 正式站点根地址（末尾不带斜杠） */
   siteUrl: 'https://zhuangpengli.github.io/AgenticCPS-doc',
   /** GitHub Pages 项目子路径 */
@@ -30,7 +30,7 @@ export const SITE_META = {
     adminUrl: 'http://106.75.236.70/index',
     h5Url: 'http://106.75.236.70/h5/'
   },
-  /** Giscus 评论配置（未填入真实 repoId 时组件将友好折叠并展示开通说明） */
+  /** Giscus 评论配置（未填入真实 repoId 与 categoryId 时隐藏评论入口） */
   giscus: {
     repo: 'zhuangpengLI/AgenticCPS',
     repoId: '',

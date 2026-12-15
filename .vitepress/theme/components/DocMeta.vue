@@ -1,106 +1,59 @@
-<template>
-  <div v-if="shouldShow" class="doc-meta-container">
-    <div class="meta-item">
-      <span class="icon">📝</span>
-      <span>全文字数: <b>{{ wordCount }}</b> 字</span>
-    </div>
-    <div class="meta-divider">·</div>
-    <div class="meta-item">
-      <span class="icon">⏱️</span>
-      <span>预计阅读: <b>{{ readingTime }}</b> 分钟</span>
-    </div>
-    <div class="meta-divider">·</div>
-    <div class="meta-item">
-      <span class="icon">🏷️</span>
-      <span class="section-badge">{{ sectionLabel }}</span>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue'
-import { useRoute, useData } from 'vitepress'
-
-const route = useRoute()
-const { site } = useData()
-const wordCount = ref(0)
-
-const normalizedPath = computed(() => {
-  const base = site.value.base || '/'
-  if (base !== '/' && route.path.startsWith(base)) {
-    return '/' + route.path.slice(base.length)
-  }
-  return route.path
-})
-
-const shouldShow = computed(() => {
-  return normalizedPath.value !== '/' && normalizedPath.value !== '/index.html'
-})
-
-const sectionLabel = computed(() => {
-  const p = normalizedPath.value
-  if (p.startsWith('/guide/')) return '新手入门与架构'
-  if (p.startsWith('/features/')) return '核心业务与资金安全'
-  if (p.startsWith('/platforms/')) return '平台与供应商接入'
-  if (p.startsWith('/ai/')) return 'Spring AI 与 MCP'
-  if (p.startsWith('/cases/')) return '落地场景与生态闭环'
-  if (p.startsWith('/deploy/')) return '部署运维与排错'
-  if (p.startsWith('/community/')) return '宣传推广与商业生态'
-  return 'AgenticCPS 官方文档'
-})
-
-const readingTime = computed(() => {
-  return Math.max(1, Math.ceil(wordCount.value / 380))
-})
-
-function updateCount() {
-  if (typeof window === 'undefined') return
-  setTimeout(() => {
-    const docElement = document.querySelector('.vp-doc')
-    if (docElement) {
-      const text = docElement.textContent || ''
-      wordCount.value = text.replace(/\s+/g, '').length
-    }
-  }, 80)
+import { computed, ref, watch, onMounted } from 'vue'
+import { useData } from 'vitepress'
+import { sectionFor, pageUrl } from '../../navigation'
+defineProps<{ related?: boolean }>()
+const { page } = useData()
+const current = computed(() => sectionFor(page.value.relativePath))
+const next = computed(() =>
+  current.value?.items
+    .filter((x) => !page.value.relativePath.endsWith(x.link.slice(1) + '.md') && x.link !== '/guide/')
+    .slice(0, 3)
+)
+const count = ref(0)
+function measure() {
+  count.value = document.querySelector('.vp-doc')?.textContent?.replace(/\s/g, '').length || 0
 }
-
-onMounted(updateCount)
-watch(() => route.path, updateCount)
+onMounted(measure)
+watch(() => page.value.relativePath, measure, { flush: 'post' })
 </script>
-
+<template>
+  <nav v-if="related && next?.length" class="related" aria-label="相关文档">
+    <strong>相关文档</strong>
+    <a v-for="p in next" :key="p.link" :href="pageUrl(p.link)">{{ p.text }} →</a>
+  </nav>
+  <nav v-else-if="!related" class="crumb" aria-label="面包屑">
+    <a :href="pageUrl('/')">首页</a> /
+    <a v-if="current && page.relativePath !== 'guide/index.md'" :href="pageUrl('/guide/')">文档中心</a>
+    <span v-if="current && page.relativePath !== 'guide/index.md'">/</span>
+    {{ page.relativePath === 'guide/index.md' ? '文档中心' : current?.text || page.title }}
+    <small v-if="count">{{ count }} 字 · 约 {{ Math.ceil(count / 380) }} 分钟</small>
+  </nav>
+</template>
 <style scoped>
-.doc-meta-container {
+nav {
   display: flex;
+  gap: 8px;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--vp-c-text-3);
-  margin-top: 6px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+}
+nav a:hover,
+.related a {
+  color: var(--vp-c-brand-1);
+}
+.crumb {
   margin-bottom: 22px;
-  padding: 6px 12px;
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-border);
-  border-radius: 8px;
-  width: fit-content;
 }
-
-.meta-item {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+small {
+  margin-left: auto;
+  font-size: 12px;
 }
-
-.meta-item b {
-  color: var(--vp-c-brand-1);
-}
-
-.meta-divider {
-  color: var(--vp-c-border);
-}
-
-.section-badge {
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
+.related {
+  padding: 20px 0;
+  margin-top: 24px;
+  gap: 8px 18px;
+  border-top: 1px solid var(--vp-c-divider);
 }
 </style>

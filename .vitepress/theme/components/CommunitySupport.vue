@@ -2,12 +2,10 @@
   <div v-if="shouldShow" class="community-support-wrapper">
     <div class="support-header">
       <div class="header-left">
-        <span class="header-icon">💬</span>
+        <span class="header-icon"><Icon name="chat" /></span>
         <div>
           <h3 class="support-title">开发者交流与技术支持</h3>
-          <p class="support-tip">
-            部署遇到问题、想交流一人公司 CPS 玩法或洽谈广告/定制合作？欢迎扫码或直达工单系统。
-          </p>
+          <p class="support-tip">扫码交流部署、运营或定制需求。提交问题时，请先移除密钥和个人信息。</p>
         </div>
       </div>
     </div>
@@ -15,11 +13,18 @@
     <div class="community-grid">
       <div
         class="community-card"
-        @mouseenter="activeQr = 'group'"
-        @mouseleave="activeQr = null"
+        role="button"
+        tabindex="0"
+        :aria-expanded="activeQr === 'group'"
+        @keydown.enter.prevent="toggleQr('group')"
+        @keydown.space.prevent="toggleQr('group')"
+        @keydown.esc="activeQr = null"
+        @pointerenter="hoverQr($event, 'group')"
+        @pointerleave="hoverQr($event, null)"
+        @blur="activeQr = null"
         @click="toggleQr('group')"
       >
-        <div class="card-icon green">👥</div>
+        <div class="card-icon green"><Icon name="user" /></div>
         <div class="card-info">
           <div class="card-title">微信技术交流群</div>
           <div class="card-desc">部署答疑 · 实时动态</div>
@@ -35,11 +40,18 @@
 
       <div
         class="community-card"
-        @mouseenter="activeQr = 'zsxq'"
-        @mouseleave="activeQr = null"
+        role="button"
+        tabindex="0"
+        :aria-expanded="activeQr === 'zsxq'"
+        @keydown.enter.prevent="toggleQr('zsxq')"
+        @keydown.space.prevent="toggleQr('zsxq')"
+        @keydown.esc="activeQr = null"
+        @pointerenter="hoverQr($event, 'zsxq')"
+        @pointerleave="hoverQr($event, null)"
+        @blur="activeQr = null"
         @click="toggleQr('zsxq')"
       >
-        <div class="card-icon gold">🌟</div>
+        <div class="card-icon gold"><Icon name="spark" /></div>
         <div class="card-info">
           <div class="card-title">知识星球精品社区</div>
           <div class="card-desc">深度源码 · Vibe 实战</div>
@@ -55,11 +67,18 @@
 
       <div
         class="community-card"
-        @mouseenter="activeQr = 'owner'"
-        @mouseleave="activeQr = null"
+        role="button"
+        tabindex="0"
+        :aria-expanded="activeQr === 'owner'"
+        @keydown.enter.prevent="toggleQr('owner')"
+        @keydown.space.prevent="toggleQr('owner')"
+        @keydown.esc="activeQr = null"
+        @pointerenter="hoverQr($event, 'owner')"
+        @pointerleave="hoverQr($event, null)"
+        @blur="activeQr = null"
         @click="toggleQr('owner')"
       >
-        <div class="card-icon brand">🤝</div>
+        <div class="card-icon brand"><Icon name="chat" /></div>
         <div class="card-info">
           <div class="card-title">添加群主微信</div>
           <div class="card-desc">进群 / 广告合作 / 定制</div>
@@ -79,7 +98,7 @@
         rel="noopener noreferrer"
         class="community-card link-card"
       >
-        <div class="card-icon dark">🐙</div>
+        <div class="card-icon dark"><Icon name="code" /></div>
         <div class="card-info">
           <div class="card-title">GitHub Issues</div>
           <div class="card-desc">缺陷反馈 · 功能悬赏</div>
@@ -93,7 +112,7 @@
         rel="noopener noreferrer"
         class="community-card link-card"
       >
-        <div class="card-icon red">🦊</div>
+        <div class="card-icon red"><Icon name="link" /></div>
         <div class="card-info">
           <div class="card-title">Gitee 国内镜像</div>
           <div class="card-desc">高速访问 · 提交反馈</div>
@@ -102,29 +121,24 @@
       </a>
     </div>
 
-    <div class="discussions-section">
+    <div v-if="isGiscusReady" class="discussions-section">
       <div class="section-header" @click="showDiscussions = !showDiscussions">
         <div class="section-title">
-          <span>🗨️ 页面即时评论 (GitHub Discussions / Giscus)</span>
-          <span v-if="!isGiscusReady" class="status-badge pending">待配置</span>
-          <span v-else class="status-badge ready">已启用</span>
+          <span>页面即时评论 (GitHub Discussions / Giscus)</span>
         </div>
         <button class="toggle-btn" type="button">
           {{ showDiscussions ? '收起 ▲' : '展开 ▼' }}
         </button>
       </div>
       <div v-show="showDiscussions" class="section-content">
-        <div v-if="!isGiscusReady" class="giscus-guide">
-          当前尚未填入 Giscus 的 <code>repoId</code> 与 <code>categoryId</code>。如需启用页底实时评论，请在仓库开启
-          GitHub Discussions，并填写 <code>.vitepress/site-meta.ts</code> 中的 <code>giscus</code> 配置项即可生效。
-        </div>
-        <div v-else ref="giscusContainer" class="giscus-mount" />
+        <div ref="giscusContainer" class="giscus-mount" />
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import Icon from './home/Icon.vue'
 import { ref, computed, watch } from 'vue'
 import { useRoute, useData, withBase } from 'vitepress'
 import { SITE_META } from '../../site-meta'
@@ -139,9 +153,15 @@ const giscusContainer = ref<HTMLElement | null>(null)
 const shouldShow = computed(() => {
   const homePath = withBase('/')
   const homeIndex = withBase('/index.html')
-  return route.path !== homePath && route.path !== homeIndex && route.path !== '/' && route.path !== '/index.html'
+  return (
+    route.path !== homePath && route.path !== homeIndex && route.path !== '/' && route.path !== '/index.html'
+  )
 })
 const isGiscusReady = computed(() => Boolean(SITE_META.giscus.repoId && SITE_META.giscus.categoryId))
+
+function hoverQr(event: PointerEvent, key: string | null) {
+  if (event.pointerType === 'mouse') activeQr.value = key
+}
 
 function toggleQr(key: string) {
   activeQr.value = activeQr.value === key ? null : key
@@ -225,7 +245,9 @@ watch([showDiscussions, () => route.path, isDark], ([open]) => {
   cursor: pointer;
   text-decoration: none;
   color: inherit;
-  transition: border-color 0.2s, transform 0.2s;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
 }
 
 .community-card:hover {
@@ -339,22 +361,6 @@ watch([showDiscussions, () => route.path, isDark], ([open]) => {
   font-weight: 600;
 }
 
-.status-badge {
-  font-size: 11px;
-  padding: 1px 8px;
-  border-radius: 999px;
-}
-
-.status-badge.pending {
-  background: var(--cps-gold-soft);
-  color: var(--cps-gold);
-}
-
-.status-badge.ready {
-  background: var(--cps-green-soft);
-  color: var(--cps-green);
-}
-
 .toggle-btn {
   font-size: 12px;
   color: var(--vp-c-text-2);
@@ -365,15 +371,6 @@ watch([showDiscussions, () => route.path, isDark], ([open]) => {
 
 .section-content {
   padding: 0 16px 14px;
-}
-
-.giscus-guide {
-  font-size: 12.5px;
-  color: var(--vp-c-text-2);
-  line-height: 1.65;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: var(--vp-c-bg-alt);
 }
 
 .fade-enter-active,

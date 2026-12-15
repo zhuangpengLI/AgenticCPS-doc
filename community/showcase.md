@@ -1,15 +1,27 @@
-# 🖥️ 在线演示与产品实拍画廊
+---
+title: 在线演示与产品实拍画廊
+description: 访问 AgenticCPS 管理后台和移动端 H5 演示环境，查看工具箱、选品、活动、AI 导购和会员工作台的真实截图。
+---
 
-无需先在本地安装 JDK、MySQL 和 Node，直接打开官方沙箱环境即可体验管理后台与移动端 H5 全套业务流程。
+<script setup>
+import { SITE_META } from '../.vitepress/site-meta'
+</script>
+
+# 在线演示与产品实拍画廊 {#🖥️-在线演示与产品实拍画廊}
+
+先从后台挑选一款商品，再用手机查看会员查券和返利入口。演示期间可用的功能与数据取决于当前环境和授权。
 
 ---
 
 ## 一、官方在线演示入口
 
-| 端类型 | 在线体验入口 | 核心体验亮点 |
-| :--- | :--- | :--- |
-| **💻 PC 管理后台** | [http://106.75.236.70/index](http://106.75.236.70/index) | 体验平台配置中心五步向导、返利工具箱、选品库、AI 选品工作台、活动中心与 AI 能力中心 |
-| **📱 移动端 H5** | [http://106.75.236.70/h5/](http://106.75.236.70/h5/) | 手机浏览器直接打开或电脑 F12 切换移动视图，体验查券转链、返利工作台与会员商城 |
+<div class="cps-demo-actions">
+  <a class="cps-btn-pill primary" :href="SITE_META.demo.adminUrl" target="_blank" rel="noopener noreferrer">体验管理后台 ↗</a>
+  <a class="cps-btn-pill secondary" :href="SITE_META.demo.h5Url" target="_blank" rel="noopener noreferrer">体验移动端 H5 ↗</a>
+</div>
+
+- **管理后台会先进入登录页**，有演示账号时登录后先看[商品广场与返利工具箱](/features/goods-and-toolbox)，再打开活动中心和 AI 选品工作台。
+- **移动端 H5 首页**可直接打开。查券、返利工作台和会员商城的部分操作可能需要登录。演示无需实际下单或提现。
 
 ::: warning 沙箱演示环境说明
 演示环境使用公开测试数据，系统会定期清理和重置；**切勿在演示环境录入任何真实生产平台的 `AppSecret`、大模型 API Key 或个人敏感隐私信息**。
@@ -80,3 +92,5 @@
     <div class="cps-shot-caption"><strong>个人中心</strong><span>推广员分销与 AI 导购</span></div>
   </div>
 </div>
+
+[申请流量主免费试用](/community/creator-program#apply) · [查看快速部署流程](/guide/quick-start) · [比较版本权益](/pricing)

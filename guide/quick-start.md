@@ -1,9 +1,14 @@
-# 🚀 10 分钟快速起步
+---
+title: 本地快速开始
+description: 准备开发环境并运行 AgenticCPS 后台、商城和移动管理端，验证首条联盟链接和订单接入条件。
+---
 
-本指南面向首次本地运行 AgenticCPS 的开发者，带你从零完成环境准备、数据库初始化、后端启动、管理后台启动，并跑通第一次**零门槛查券转链**。
+# 本地快速开始 {#🚀-10-分钟快速起步}
+
+本指南面向首次本地运行 AgenticCPS 的开发者，带你从零完成环境准备、数据库初始化、后端启动、管理后台启动，并跑通第一次**授权通道查券转链**。
 
 ::: tip 不想折腾本地 Java / Node 环境？
-如果只想快速体验完整服务器部署，可直接跳至 [🐳 Docker Compose 一键部署](/deploy/docker-compose)；或先访问 [🌐 在线沙箱演示](/community/showcase) 零配置体验全功能。
+如果只想快速体验完整服务器部署，可直接跳至 [🐳 Docker Compose 一键部署](/deploy/docker-compose)；或先访问 [🌐 在线沙箱演示](/community/showcase) 查看演示入口。
 :::
 
 ---
@@ -23,7 +28,7 @@
 
 ## 2. 获取源码
 
-支持从 GitHub、Gitee（国内高速）或 GitCode 克隆：
+从 GitHub 或 Gitee 任选一个来源克隆。后续各节命令均从业务仓库根目录开始。
 
 ```bash
 # GitHub
@@ -42,8 +47,9 @@ cd AgenticCPS
 在 MySQL 中新建数据库（例如 `cps`，字符集 `utf8mb4`），并**按顺序**导入以下 SQL 文件：
 
 1. `backend/sql/mysql/ruoyi-vue-pro.sql` —— 系统基础表、权限、租户及 `system_schema_version`。
-2. `backend/sql/module/cps-all.sql` —— 新库专用的 CPS 全量表结构、菜单权限与初始种子数据。
-3. 如启用 AI 能力中心，同步导入 `backend/sql/module/ai-all.sql`（若模块目录已提供）。
+2. `backend/sql/mysql/quartz.sql` —— 调度表。
+3. `backend/sql/module/cps-all.sql` —— 新库专用的 CPS 全量表结构、菜单权限与初始种子数据。
+4. `backend/sql/module/ai-all.sql` —— AI 模块初始化。
 
 ::: warning 老库升级注意
 已有运行中的数据库升级时，请改为执行 `backend/sql/module/cps-update.sql` 末尾尚未执行的增量段，**切勿重复导入 `cps-all.sql`**。可通过 `python script/update_schema_version.py --status` 查看各模块当前 Schema 版本。
@@ -95,16 +101,20 @@ pnpm dev:h5
 
 ---
 
-## 6. 5 分钟跑通首条转链（零门槛路径）
+## 6. 验证首条推广链接 {#_6-5-分钟跑通首条转链-零门槛路径}
 
 进入管理后台后，按以下 4 步即可验证真实商品搜索与转链闭环：
 
 1. 打开菜单 **「联盟配置 → 平台配置中心」**（路由 `/cps-config/platform-onboarding`）。
-2. 选择 **淘宝（`taobao`）**，在供应商步骤选择零门槛的 **大淘客（`dataoke`）** 或 **好单库（`haodanku`）**，填入开放平台 `AppKey` / `AppSecret` 与授权 PID。
+2. 选择 **淘宝（`taobao`）**，在供应商步骤选择已开通转链权限的 **大淘客（`dataoke`）** 或 **好单库（`haodanku`）**，填入开放平台 `AppKey` / `AppSecret` 与授权 PID。
 3. 点击 **「连接检测」** 确认返回绿色通过，点击 **「发布生效」**。
-4. 进入 **「CPS 联盟 → 返利工具箱」**，粘贴任意商品链接或淘口令，点击 **「查询并转链」**，即可查看解析后的券后价、预估返利与专属推广链接！
+4. 进入 **「CPS 联盟 → 返利工具箱」**，粘贴支持推广的商品链接或淘口令，点击 **「查询并转链」**，即可查看解析后的券后价、预估返利与专属推广链接！
 
 ---
+
+![平台配置中心的账号与供应商设置](/img/screenshots/admin-platform-config.png)
+
+如果没有返回推广链接，核对账号、授权和推广位，参见[排错指南](/deploy/faq)。生成链接后继续验证[推广与查单](/guide/operations)。
 
 ## 7. 常用研发验证命令
 
@@ -116,7 +126,7 @@ mvn test -pl qiji-module-cps/qiji-module-cps-biz -am \
   "-Dsurefire.failIfNoSpecifiedTests=false"
 
 # 管理后台：类型检查、ESLint 与 Playwright E2E
-cd frontend/admin-vue3
+cd ../frontend/admin-vue3
 pnpm ts:check
 pnpm lint:eslint
 pnpm e2e

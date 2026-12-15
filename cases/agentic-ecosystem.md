@@ -1,38 +1,31 @@
-# 🌐 场景 5：Agentic 三系统生态闭环（CPS × TokenHub × AIoT）
-
-AgenticCPS 不仅能独立运行，更是整个 **Agentic 生态** 中“将真实消费与业务流量转化为可持续 AI 算力”的商业变现引擎。
-
 ---
+title: AgenticCPS 与 TokenHub 的返利兑换场景
+description: 了解场景推荐、会员主动兑换与 Token 入账的职责边界，以及异常状态的对账建议。
+---
+
+# AgenticCPS、TokenHub 与 AIoT {#🌐-场景-5-agentic-三系统生态闭环-cps-×-tokenhub-×-aiot}
+
+希望将导购场景连接到 AI 用量的团队，可以按下表拆分系统职责。以下为集成示例，实际使用取决于对端部署、账号映射与授权。
 
 ## 一、三系统严格解耦的架构边界
 
-为了让每个系统都保持小而美、可独立演进，三套系统绝不合并为巨型单体：
+| 系统 | 职责示例 | 验收要点 |
+| --- | --- | --- |
+| AgenticAIoT | 设备维护时提出耗材需求 | 推荐商品需由人员确认 |
+| AgenticCPS | 按场景推荐、订单归属、返利管理 | 核对可用返利和兑换记录 |
+| AgenticTokenHub | 接收兑换请求，登记模型用量额度 | 确认账号映射和最终入账状态 |
 
-| 系统 | 核心职责 | 通信接口 |
-| :--- | :--- | :--- |
-| **AgenticAIoT** | 工业/园区设备接入、时序监控、异常告警与 AI 运维分析；当检测到耗材磨损或采购需求时触发场景推荐 | 调用 CPS MCP `cps_recommend_by_scene` |
-| **AgenticCPS（本项目）** | 8 平台商品推荐与高佣转链、订单同步与可信归因、返利结算、资金冻结扣减与 25 个 MCP Tools | `/openapi/cps/**` + `/sse` |
-| **AgenticTokenHub** | 多模型路由网关、Token 钱包主账本、API Key 配额、接收返利兑换入账与 AI 用量计费 | 接收 CPS OpenAPI 签名兑换请求 |
+## 可用返利兑换 AI Token {#二、已落地的-p0-闭环-可用返利兑换-ai-token}
 
----
-
-## 二、已落地的 P0 闭环：可用返利兑换 AI Token
-
-日常消费或运营推广获得的返利，不再只能提现到银行卡——用户可直接将已结算的 **`AVAILABLE` 返利** 兑换为 **AgenticTokenHub** 的 AI Token，用于继续驱动大模型对话、写作、视频创作与 Agent 运维，形成 **「购物/导购产生返利 → 返利兑换 AI Token → AI 创造更多流量与转化」** 的自驱动飞轮。
+会员先查看已结算的可用返利，在专用页面核对兑换条件与目标账号，再由本人发起。AI 助手仅解释规则或查询本人状态，禁止直接执行兑换、扣减或提现。
 
 <div class="cps-arch-figure">
-  <img src="/img/arch/rebate-token-saga.svg" alt="返利兑换 AI Token 幂等 Saga 状态机" />
-  <p>图 1：AgenticCPS × AgenticTokenHub 返利兑换 AI Token 的幂等 Saga 与资金安全防线</p>
+  <img src="/img/arch/rebate-token-saga.svg" alt="返利兑换 AI Token 的冻结、确认和异常处理流程" />
+  <p>返利兑换流程示意，实际对账以双方系统记录为准。</p>
 </div>
-
----
 
 ## 三、兑换 Saga 容错与对账保障
 
-1. **前置准入**：只能通过确定性 UI 页面由已登录会员发起，且只允许兑换已结算的 `AVAILABLE` 余额（未结算/冻结资金不可兑换）。
-2. **本地冻结与幂等键**：创建本地兑换单，生成全局唯一 `X-Idempotency-Key`，通过 `CpsRebateAssetService` 冻结对应分值并落库 `cps_rebate_asset_ledger`。
-3. **签名提交**：携带标准 OpenAPI 6 请求头（`X-App-Id` / `X-Tenant-Id` / `X-Timestamp` / `X-Nonce` / `X-Signature` / `X-Idempotency-Key`）向 `AgenticTokenHub` 提交入账请求。
-4. **三态确定性收敛**：
-   - **返回成功**：本地执行确认扣减，冻结转为实扣，Token 即时到账；
-   - **明确业务失败**：自动触发本地解冻，资金完整退回 `AVAILABLE`；
-   - **网络超时/未知状态**：保留 `PROCESSING` 状态与冻结额度，交由后台补偿对账任务按幂等键反查远端终态，彻底杜绝“扣了钱没给 Token”或“退了钱又给了 Token”的双重资损。
+在隔离环境中检查本地兑换单、资产流水和远端记录能否对应。分别验证成功、明确失败和结果未知三条路径。超时后先查原单状态，避免重复发起或在结果不明时直接退回余额。
+
+[查看 AI 资产操作边界](/ai/security-boundaries) · [查看返利台账说明](/features/order-and-funds-safety) · [咨询企业集成](/pricing#contact-sales)

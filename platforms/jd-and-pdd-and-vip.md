@@ -1,59 +1,58 @@
-# ❤️ 京东、拼多多与唯品会接入指南
-
-本文介绍 **京东联盟（`jd`）**、**拼多多联盟（`pdd`）** 与 **唯品会联盟（`vip`）** 三大主流电商的官方直连资质、聚合降级策略及配置细节。
-
 ---
+title: 京东、拼多多与唯品会接入指南
+description: 对照京东自查与工具商模式、拼多多商品签名及唯品会渠道字段，配置商品推广、查单和售后核对。
+---
+
+# 京东、拼多多与唯品会接入指南 {#❤️-京东、拼多多与唯品会接入指南}
+
+三种通道都有商品搜索、转链和查单实现。先在目标平台申请推广账号、应用及对应接口权限，再到[平台配置中心](/platforms/onboarding-center)按平台保存配置。资质、费用和授权范围以各平台对该账号的审核结果为准。
+
+<span id="jd"></span>
 
 ## 一、京东联盟（`jd`）接入指南
 
-京东联盟官方直连（`JdOfficialVendorClient` + `JdOfficialExtendedClient` + `JdOfficialManagementClient`）在 AgenticCPS 中实现度极高，成长期推荐**优先切换为官方直连**。
-
 ### 1.1 官方直连资质与准备
-- **入口**：[京东联盟](https://union.jd.com/) · [京东开放平台 (JOS)](https://open.jd.com/)
-- **门槛**：个人或企业主体均可；需具备 ICP 备案网站、已上架 App（含软著）或达标社交媒体渠道备案。
-- **核心能力**：
-  - 商品查询、京粉精选、猜你喜欢、优惠券状态校验与链接解析；
-  - **三模式转链**：支持通用推广（`common`）、社交媒体（`social`）与工具商（`tool`）三种转链策略；
-  - 官方活动拉取与一键转链、增量订单明细行（`order.row.query`）与礼金订单合并（`order.bonus.query`）；
-  - 远程推广位 / PID 创建与渠道关系 ID 同步。
+
+1. 在[京东联盟](https://union.jd.com/)和[京东开放平台](https://open.jd.com/)确认应用、媒体与推广位属于预期主体。
+2. 选择 `jd → official`，配置应用和推广位。根据业务区分自己的推客订单与代其他推客查单。
+3. 测试京东商品搜索、优惠券与推广链接。用已授权的订单样本核对 SKU、订单行与推广位，避免只核对父订单号。
 
 ### 1.2 后台配置字段
-| 字段 | 填写示例 / 说明 |
-| :--- | :--- |
-| `appKey` / `appSecret` | 京东开放平台应用密钥 |
-| `defaultAdzoneId` | 京东联盟**三段式 PID**，格式 `unionId_siteId_adzoneId` |
-| `authToken` | 可选，工具商授权 Token 或配合 `unionId` 使用 |
 
-::: tip 冷启动降级方案
-如果尚未完成网站备案或官方媒体审核，可在「平台配置中心」将京东主供应商先设为 **大淘客（`dataoke`）**、**好单库（`haodanku`）** 或 **订单侠（`dingdanxia`）**。注意使用好单库京东转链时，务必将 `unionId` 填在 `auth_token` 而非 `jd_user_id`。
-:::
+| 字段 | 用法 |
+| --- | --- |
+| `appKey` / `appSecret` | 京东应用凭据 |
+| `defaultAdzoneId` | 三段式 PID，格式为 `unionId_siteId_positionId` |
+| `extraConfig.jdOrderQueryMode` | 默认 `self` 查自有订单，`tool` 用于已授权的工具商代查 |
+| `extraConfig.authKey` | `tool` 模式需填写推客授权 Key，`self` 模式不发送该参数 |
+| `authToken` | 需要 OAuth 的业务按授权信息填写，区别于推客授权 Key |
 
----
+若查单报权限不足，先确认账号的自查或代查场景。`JdOfficialVendorClient` 的订单行查询按创建或更新时间筛选，核对时间窗口时不要直接换成付款时间。使用好单库的京东接口时，另见[聚合字段说明](/platforms/vendor-aggregators#haodanku)。
+
+<span id="pdd"></span>
 
 ## 二、拼多多联盟（`pdd`）接入指南
 
-### 2.1 官方直连（`official:pdd`）高门槛说明
-- **入口**：[多多进宝](https://jinbao.pinduoduo.com/) · [多多客开放平台](https://open.pinduoduo.com/)
-- **资质门槛（🔴 需保证金）**：需提交企业或个体工商户营业执照、推广场景说明与备案域名，并按所申请接口权限包缴纳平台风险保证金。
-- **适用时机**：日均拼多多订单量稳定且希望直连降低中间损耗的成长/成熟期团队。
+### 2.1 官方直连准备 {#_2-1-官方直连-official-pdd-高门槛说明}
 
-### 2.2 零保证金冷启动方案（推荐）
-AgenticCPS 已在 **大淘客（`dataoke`）**、**好单库（`haodanku`）** 与 **订单侠（`dingdanxia`）** 三家聚合供应商中完整实现了拼多多商品搜索、转链与订单同步：
-1. 在目标聚合商后台开通拼多多推广位授权；
-2. 在 AgenticCPS 平台配置中心为 `pdd` 选择对应聚合商，填入 `appKey` / `appSecret` 与拼多多 PID（`default_adzone_id`）；
-3. 点击「连接检测」验证通过即可发布，免交官方保证金快速跑通业务。
+1. 在[多多进宝](https://jinbao.pinduoduo.com/)和[拼多多开放平台](https://open.pinduoduo.com/)核对多多客应用、推广场景及推广位授权。
+2. 在 `pdd → official` 填写应用凭据与默认推广位。转链需要 `p_id` 和搜索返回的 `goods_sign`，商品数字 ID 不能替代签名。
+3. 用当前供应商重新搜索后生成链接。若转链缺少签名，检查是否切换了供应商或复用了旧商品记录。增量查单时再核对更新时间窗口与分页进度。
 
----
+### 2.2 聚合接入 {#_2-2-零保证金冷启动方案-推荐}
+
+可选大淘客、好单库或订单侠。先在供应商后台完成拼多多授权，再填写分配的应用凭据与推广位。连接可用后单独核对商品详情、转链和订单，勿假设不同供应商的商品标识可以通用。
+
+<span id="vip"></span>
 
 ## 三、唯品会联盟（`vip`）接入指南
 
-唯品会是官方直连最友好的电商平台之一，**个人与企业实名均可接入，无硬性软著或保证金要求**。
-
 ### 3.1 官方直连（`official:vip`）
-- **入口**：[唯品会联盟](https://union.vip.com/) · [唯品会开放平台 (VOP)](https://vop.vip.com/)
-- **实现协议**：内置 `VipOfficialVendorClient`（VOP SDK 2.0 + HMAC-MD5 签名）。
-- **核心能力**：品牌特卖商品搜索、单品/活动高佣转链、实时订单同步、售后退款追踪与连接检测。
-- **配置方式**：创建 VOP 应用获取 `appKey`、`appSecret` 与渠道 PID，直接在「平台配置中心」录入即可上线。
+
+1. 在[唯品会联盟](https://union.vip.com/)与[唯品会开放平台](https://vop.vip.com/)申请对应权限，记录应用和渠道信息。
+2. 选择 `vip → official`，填写 `appKey`、`appSecret`，按账号设置渠道标记和授权信息。
+3. 用在售商品验证推广链接，再按创建或更新时间核对订单行。`VipOfficialVendorClient` 也有退款查询实现，售后需核对原订单、商品标识和售后单号。
 
 ### 3.2 聚合备灾通道
-如需统一聚合入口或做主备容灾，亦可为 `vip` 配置 **好单库（`haodanku`）** 或 **订单侠（`dingdanxia`）** 作为备用供应商。
+
+可评估好单库或订单侠。切换前保留原通道订单和售后跟踪依据，分别验证新通道的会员标识、成交记录和退款识别。下一步查看[订单与返利核对](/features/order-and-funds-safety)。

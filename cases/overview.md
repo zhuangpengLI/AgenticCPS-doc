@@ -1,33 +1,37 @@
-# 🎯 典型落地场景与 4 步实施法
-
-从独立开发者一人公司到多端智能导购中台，AgenticCPS 沉淀了 5 大高频可复用的真实落地路径，帮助你以最小成本把流量、商品、返利与 AI 算力连成闭环。
-
-<div class="cps-arch-figure">
-  <img src="/img/arch/agentic-ecosystem.svg" alt="Agentic 三系统边界与生态价值闭环" />
-  <p>图 1：AgenticCPS 在独立运营与 Agentic 生态中的定位边界与闭环价值</p>
-</div>
-
+---
+title: 按业务选择 CPS 解决方案
+description: 从个人推广到企业私有化，为八类运营者和开发者提供适用功能、接入步骤、推荐版本及体验路径。
 ---
 
-## 一、五大典型落地场景全景对照
+<script setup>
+import { withBase } from 'vitepress'
+import { solutions } from '../.vitepress/plans'
+</script>
 
-| 典型场景 | 目标角色 | 传统痛点 | AgenticCPS 破局方案 | 推荐核心模块 |
-| :--- | :--- | :--- | :--- | :--- |
-| [**👤 场景 1：一人公司返利变现**](/cases/solo-entrepreneur) | 独立创业者 / 社群主 / 副业开发者 | 多联盟后台来回切、手工算账、无企业软著起步难 | 零门槛聚合商 1 天上线 H5 + 公众号 + 社群返利，自动同步结算 | 平台配置中心 + 返利工具箱 + `mall-uniapp` |
-| [**🤖 场景 2：搭建 AI 导购助手**](/cases/ai-shopping-agent) | AI 应用开发者 / 独立站长 | 逐平台封装 API 成本高，担心 AI 幻觉乱扣资金 | 接入内置 25 个 MCP Tools，实现搜券比价、购买决策与安全归因 | CPS MCP Server + AI 能力中心 + 安全红线 |
-| [**📣 场景 3：社群与内容选品增效**](/cases/ops-selection-team) | 社群/直播/小红书内容运营团队 | 选品散落表格、发券易过期、带货文案重复手写 | 活动中心同步 + AI 选品工作台 + `ai-handoff` 写作 + 自有短链漏斗 | 活动中心 + 选品库 + AI 写作 + 短链统计 |
-| [**🔗 场景 4：社区/商城扩展返利**](/cases/platform-integration) | 已有内容社区 / 垂类 App / 商城 | 自研联盟适配、归因与风控周期长且耦合主业务 | 通过 App API / HMAC OpenAPI / MCP 低耦合集成，复用资金台账 | `/app-api` + `/openapi` + 多租户隔离 |
-| [**🌐 场景 5：Agentic 生态闭环**](/cases/agentic-ecosystem) | AI 平台 / AIoT 与 Token 运营方 | 场景推荐、返利结算与 AI 算力消费彼此割裂 | AIoT 触发场景推荐 → 返利结算 → `AVAILABLE` 返利幂等兑换 AI Token | `cps_recommend_by_scene` + 兑换 Saga |
+# 按业务选择 CPS 解决方案 {#🎯-典型落地场景与-4-步实施法}
 
----
+先找最接近你的工作，再用对应方案里的检查项评估产品。以下是使用示例，未引用客户业绩或收益数据。
+
+## 八类运营与接入方案 {#一、五大典型落地场景全景对照}
+
+<nav class="solution-list" aria-label="解决方案目录">
+  <a v-for="item in solutions" :key="item.link" :href="withBase(item.link + '.html')">
+    <strong>{{ item.name }} →</strong>
+    <span>{{ item.description }}</span>
+  </a>
+</nav>
+
+如需把返利与模型用量衔接起来，可继续阅读 [AgenticCPS 与 TokenHub 的对接边界](/cases/agentic-ecosystem)。
 
 ## 二、标准化业务落地 4 步法
 
-```text
-阶段 1：零门槛部署上线 ──▶ 阶段 2：配通核心联盟通道 ──▶ 阶段 3：接入运营/AI 场景 ──▶ 阶段 4：直连增利与复盘
-```
+1. **选择一项可验证的任务。** 在[演示环境](/community/showcase)查看操作入口，例如生成一条链接、查询一笔订单。只使用测试资料。
+2. **准备自己的环境。** 对照[部署文档](/deploy/docker-compose)与[接入矩阵](/platforms/overview)，确认所需联盟账号、推广位和接口权限。
+3. **逐段验收。** 在获授权的环境检查商品、转链与订单查询，再核对会员归属和返利明细。接口返回成功但没有订单时，查单验证尚未完成。
+4. **决定上线范围。** 核对[版本与价格](/pricing)及[授权差异](/community/license)，指定异常订单和售后负责人，再逐步增加渠道。
 
-1. **阶段 1 · 环境落地（30 分钟）**：使用 [Docker Compose 一键部署](/deploy/docker-compose) 拉起 MySQL、Redis、后端与管理端/H5，配置 HTTPS 与域名。
-2. **阶段 2 · 零门槛通道跑通（半天）**：在「平台配置中心」接入 **大淘客 + 好单库/订单侠 + 聚推客**，通过连接检测并完成第一单真实查券转链与订单同步验证。
-3. **阶段 3 · 业务场景装配（1~3 天）**：按你的流量来源开启对应能力——社群流量启「活动中心 + 选品库 + AI 写作」，裂变增长启「推广员多级分账」，AI 产品启「MCP Server + 移动端 AI 导购」。
-4. **阶段 4 · 规模化降本增利（持续）**：随着订单放量，在后台平滑将主供应商热切换为京东、唯品会、淘宝、滴滴等官方直连，保留聚合通道作容灾，并用短链漏斗与实验分流持续优化 ROI。
+<style scoped>
+.solution-list { display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.solution-list a { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--vp-c-divider); text-decoration: none; }
+.solution-list span { color: var(--vp-c-text-2); font-size: 14px; }
+</style>
