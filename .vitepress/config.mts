@@ -8,6 +8,7 @@ export default defineConfig({
   description: SITE_META.description,
   lang: 'zh-CN',
   base: SITE_META.base,
+  srcExclude: ['video-intro/**'],
   lastUpdated: true,
   cleanUrls: false,
   sitemap: {
@@ -90,11 +91,20 @@ export default defineConfig({
             softwareVersion: '2026.01',
             license: 'https://www.gnu.org/licenses/agpl-3.0.html',
             description: SITE_META.description,
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'CNY'
-            },
+            offers: [
+              {
+                '@type': 'Offer',
+                name: '开源社区版（仅限学习，不可商用）',
+                price: '0',
+                priceCurrency: 'CNY'
+              },
+              {
+                '@type': 'Offer',
+                name: '商业授权版（按年商用、闭源二开）',
+                price: '888',
+                priceCurrency: 'CNY'
+              }
+            ],
             author: {
               '@type': 'Organization',
               name: 'AgenticCPS Team',
@@ -208,6 +218,7 @@ export default defineConfig({
     nav: [
       { text: '💡 新手入门', link: '/guide/intro' },
       { text: '🧩 核心功能', link: '/features/overview' },
+      { text: '💎 版本价格', link: '/pricing' },
       { text: '🔌 平台接入', link: '/platforms/overview' },
       { text: '🤖 AI 与 MCP', link: '/ai/overview' },
       { text: '💼 落地场景', link: '/cases/overview' },
@@ -227,10 +238,12 @@ export default defineConfig({
           {
             text: '宣传与社区',
             items: [
+              { text: '💎 版本与价格方案', link: '/pricing' },
               { text: '🖥️ 在线演示与实拍截图', link: '/community/showcase' },
+              { text: '🎁 流量主扶持计划', link: '/community/creator-program' },
               { text: '💬 交流社区与知识星球', link: '/community/community' },
               { text: '📢 广告合作 / 赞助 / 悬赏', link: '/community/sponsor-and-ads' },
-              { text: '📜 AGPL-3.0 开源协议', link: '/community/license' }
+              { text: '📜 开源协议与商业授权', link: '/community/license' }
             ]
           },
           {
@@ -261,7 +274,8 @@ export default defineConfig({
         {
           text: '核心功能模块全景',
           items: [
-            { text: '🧭 核心能力全景图', link: '/features/overview' },
+            { text: '🧭 核心能力全景与 76 项清单', link: '/features/overview' },
+            { text: '💎 版本与价格方案', link: '/pricing' },
             { text: '🔎 商品比价与返利工具箱', link: '/features/goods-and-toolbox' },
             { text: '🎯 活动中心与 AI 选品库', link: '/features/activity-and-selection' },
             { text: '💰 推广分销与 6 级返利规则', link: '/features/distributor-and-rebate' },
@@ -322,10 +336,12 @@ export default defineConfig({
         {
           text: '项目宣传与商业生态',
           items: [
+            { text: '💎 版本与价格方案', link: '/pricing' },
             { text: '🖥️ 在线演示与产品实拍画廊', link: '/community/showcase' },
+            { text: '🎁 流量主扶持计划', link: '/community/creator-program' },
             { text: '💬 交流社区与知识星球', link: '/community/community' },
             { text: '📢 广告合作、赞助与功能悬赏', link: '/community/sponsor-and-ads' },
-            { text: '📜 AGPL-3.0 开源协议解读', link: '/community/license' }
+            { text: '📜 开源协议与商业授权说明', link: '/community/license' }
           ]
         }
       ]

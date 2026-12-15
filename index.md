@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: "AgenticCPS"
-  text: "AI 原生 CPS 联盟返利与智能导购平台"
-  tagline: "面向一人公司和小团队：聚合 8 大电商生活平台、5 大聚合供应商与 25 个 MCP Tools，让运营与 AI Agent 共用一套可审计返利底座"
+  text: "让一个人，也能运营自己的 AI 返利平台。"
+  tagline: "从智能选品到推广转链，从订单归因到返利结算，AgenticCPS 帮你搭建一套属于自己的智能导购与联盟营销系统。"
   image:
     src: /img/logo.svg
     alt: AgenticCPS Logo
@@ -13,14 +13,17 @@ hero:
       text: 🚀 10 分钟快速上手
       link: /guide/quick-start
     - theme: alt
+      text: 🎁 流量主免费试用一年
+      link: /community/creator-program
+    - theme: alt
       text: 🌐 在线体验演示
       link: /community/showcase
     - theme: alt
+      text: 💎 版本与价格
+      link: /pricing
+    - theme: alt
       text: 🔌 8 大平台接入
       link: /platforms/overview
-    - theme: alt
-      text: 🤖 25 个 MCP 工具
-      link: /ai/mcp-server
     - theme: alt
       text: ⭐ GitHub 仓库
       link: https://github.com/zhuangpengLI/AgenticCPS
@@ -190,9 +193,82 @@ import { withBase } from 'vitepress'
 | **AI 与 MCP 能力** | 无原生 AI 能力，外挂脚本脆弱 | 仅固定文案模板，不可开放编排 | **Spring AI 2.0 + 24 模型 + 25 MCP Tools + 工作流** |
 | **资金与归因安全** | 常见请求体信任 userId、无审计台账 | 资金与数据黑盒托管，不可自审 | **服务端可信上下文 + 分账台账 + AI 资产只读红线** |
 | **二次开发与数据主权** | 代码老旧、缺乏测试与架构文档 | 无法私有化定制，数据难导出 | **Java 25 / Spring Boot 4 + Vue 3.5 + TDD/E2E 全开源** |
-| **冷启动成本** | 自己逐个对接 API 与资质门槛高 | 持续年费 + 订单抽成 | **零软著聚合组合 10 分钟跑通，成长后平滑切官方** |
+| **冷启动与运营成本** | 自己逐个对接 API 与资质门槛高 | 持续高额年费 + 订单抽成/技术服务费 | **开源版免费评估，商业版 ¥888/年零抽成，零软著 10 分钟跑通** |
 | **生态扩展能力** | 孤立返利站点，缺少长期资产联动 | 局限于单一导购场景 | **原生对接 AgenticTokenHub（兑 Token）与 AgenticAIoT** |
 
+</div>
+
+<!-- 版本与商业授权价格 -->
+<div class="cps-section" id="pricing">
+  <div class="cps-section-head">
+    <h2>💎 版本划分与商业授权价格</h2>
+    <p>开源社区版永久免费学习（不可商用），商业版低至 ¥2.4/天零佣金抽成，源码永久买断与企业深度定制按需咨询</p>
+  </div>
+
+  <div class="cps-home-pricing-grid">
+    <div class="cps-home-plan">
+      <div>
+        <div class="cps-home-plan-tag">个人学习 · 开源体验</div>
+        <h3>开源社区版</h3>
+        <div class="cps-home-plan-price">
+          <strong>¥0</strong>
+          <span>/ 永久免费（不可商用）</span>
+        </div>
+        <ul>
+          <li>✓ 全套前后端开源源码（Java 25 + Vue 3.5 + UniApp）</li>
+          <li>✓ 8 平台 × 5 供应商双通道、返利工具箱与 AI 能力中心</li>
+          <li>✓ 25 个 MCP Tools、安全台账与 Docker 一键部署</li>
+          <li>✗ 仅限个人学习与技术研究，<strong>不可商用</strong>、不可闭源分发</li>
+        </ul>
+      </div>
+      <div class="cps-home-plan-foot">
+        <a class="cps-btn-pill secondary" href="https://github.com/zhuangpengLI/AgenticCPS" target="_blank" rel="noopener noreferrer">⭐ 获取开源源码</a>
+        <a class="cps-case-link" style="margin-top: 4px;" :href="withBase('/pricing.html#feature-matrix')">查看完整 76 项功能对比 →</a>
+      </div>
+    </div>
+
+    <div class="cps-home-plan featured">
+      <div>
+        <div class="cps-home-plan-tag">🔥 站长推荐 · 闭源商用</div>
+        <h3>商业授权版</h3>
+        <div class="cps-home-plan-price">
+          <strong>¥888</strong>
+          <span>/ 年（约 ¥2.4/天）</span>
+        </div>
+        <ul>
+          <li>✓ <strong>正式商业运营授权</strong>，支持公网商用与盈利变现</li>
+          <li>✓ <strong>允许闭源二次开发</strong>（免除 AGPL 传染）与去除官方版权</li>
+          <li>✓ 独立服务器私有化部署，<strong>零佣金抽成</strong>、数据完全自有</li>
+          <li>✓ 授权期内持续同步版本更新、优先答疑与部署协助，支持开票</li>
+        </ul>
+      </div>
+      <div class="cps-home-plan-foot">
+        <a class="cps-btn-pill primary" :href="withBase('/pricing.html#contact-sales')">💬 联系客服开通（¥888/年）</a>
+        <a class="cps-case-link" style="margin-top: 4px;" :href="withBase('/pricing.html#feature-matrix')">查看完整 76 项功能对比 →</a>
+      </div>
+    </div>
+
+    <div class="cps-home-plan enterprise">
+      <div>
+        <div class="cps-home-plan-tag">源码永久买断 · 企业定制</div>
+        <h3>企业旗舰 / 买断版</h3>
+        <div class="cps-home-plan-price">
+          <strong>咨询客服</strong>
+          <span>/ 永久买断或按需报价</span>
+        </div>
+        <ul>
+          <li>✓ <strong>一次性源码永久买断</strong>，支持多主体 / 多域名复用</li>
+          <li>✓ 支持定制 AI 购物 Agent、新平台适配器与行业小程序模板</li>
+          <li>✓ 生产高可用集群调优、1 对 1 专属架构师与企业级 SLA</li>
+          <li>✓ 签署正式授权/定制合同，支持对公转账与增值税专用发票</li>
+        </ul>
+      </div>
+      <div class="cps-home-plan-foot">
+        <a class="cps-btn-pill secondary" :href="withBase('/pricing.html#contact-sales')">🤝 咨询买断与企业定制</a>
+        <a class="cps-case-link" style="margin-top: 4px;" :href="withBase('/pricing.html#custom-services')">查看增值与定制服务 →</a>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- 高频 FAQ -->
@@ -218,8 +294,8 @@ import { withBase } from 'vitepress'
 支持。源码机执行 `build-package.sh`（Linux/macOS）或 `build-package.ps1`（Windows）即可生成自包含的 `backend/script/docker` 目录，上传至仅安装 Docker 的服务器（建议 **2 核 4G 内存、20G 磁盘起**），修改 `docker.env` 强密码后执行 `bash deploy.sh` 即可一键拉起 MySQL 8、Redis、后端与前后端 H5 服务。详见 [Docker Compose 一键部署](/deploy/docker-compose)。
 :::
 
-::: details 5. AGPL-3.0 开源协议允许商业使用吗？有哪些注意事项？
-允许个人学习、企业内部使用、商业二次开发及对外提供 SaaS 服务；但如果你修改了源码并对外提供网络服务，依据 AGPL-3.0 协议需同步开源你的修改部分，**禁止闭源商业化分发**。详见 [AGPL-3.0 协议解读](/community/license)。
+::: details 5. 开源社区版可以商业使用吗？商业版和买断版有什么区别？
+**开源社区版永久免费，但仅限个人学习、技术研究与非商业演示，不可用于商业用途。** 如需公网商用盈利、闭源二次开发或去除官方版权标识，请购买 **商业授权版（¥888/年，零平台抽成）**；如需一次性永久买断授权、多主体部署或专属定制开发（新平台适配器 / AI 购物 Agent / 行业模板），请联系客服咨询 **企业旗舰 / 买断版**。详见 [💎 版本与价格方案](/pricing) 及 [📜 开源协议与商业授权说明](/community/license)。
 :::
 
 </div>

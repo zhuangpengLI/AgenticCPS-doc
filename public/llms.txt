@@ -10,9 +10,14 @@
 - **金融级资金与 AI 安全红线**：金额按分（整数）存储，统一台账 `cps_rebate_asset_ledger`；严守 **AI 对话零资产变更 / 资产域只读红线**；拒绝请求体伪造 `memberId`/`userId`/`tenantId`；营销快照不驱动结算入账。
 - **Agentic 生态闭环**：与 `AgenticTokenHub`、`AgenticAIoT` 保持清晰边界；可用（`AVAILABLE`）返利可经幂等 Saga 兑换为 AI Token。
 
+- **版本与商业授权**：开源社区版永久免费（仅限个人学习与技术研究，不可商用）；商业授权版 ¥888/年（正式商用、闭源二开、去版权、持续更新与部署支持、零平台抽成）；源码永久买断与企业定制版按需咨询客服。
+
 ## 全站核心导航
 
 - 官网首页：https://zhuangpengli.github.io/AgenticCPS-doc/
+- 核心功能全景与 76 项功能清单：https://zhuangpengli.github.io/AgenticCPS-doc/features/overview.html
+- 流量主扶持计划（首期 10 位、免费试用一年、选品转链指导与报名规则）：https://zhuangpengli.github.io/AgenticCPS-doc/community/creator-program.html
+- 版本与价格方案：https://zhuangpengli.github.io/AgenticCPS-doc/pricing.html
 - 项目简介与痛点破局：https://zhuangpengli.github.io/AgenticCPS-doc/guide/intro.html
 - 系统架构与模块地图：https://zhuangpengli.github.io/AgenticCPS-doc/guide/architecture.html
 - 10 分钟快速起步：https://zhuangpengli.github.io/AgenticCPS-doc/guide/quick-start.html

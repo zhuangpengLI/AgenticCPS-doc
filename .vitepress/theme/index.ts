@@ -9,6 +9,7 @@ import PlatformVendorMatrix from './components/PlatformVendorMatrix.vue'
 import RebateRateSimulator from './components/RebateRateSimulator.vue'
 import McpToolExplorer from './components/McpToolExplorer.vue'
 import OpenApiSignGenerator from './components/OpenApiSignGenerator.vue'
+import FeaturePricingMatrix from './components/FeaturePricingMatrix.vue'
 
 export default {
   extends: DefaultTheme,
@@ -23,5 +24,6 @@ export default {
     app.component('RebateRateSimulator', RebateRateSimulator)
     app.component('McpToolExplorer', McpToolExplorer)
     app.component('OpenApiSignGenerator', OpenApiSignGenerator)
+    app.component('FeaturePricingMatrix', FeaturePricingMatrix)
   }
 } satisfies Theme
