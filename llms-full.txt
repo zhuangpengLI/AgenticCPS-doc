@@ -1,0 +1,73 @@
+# AgenticCPS
+
+> 面向个人与小团队的开源 CPS 返利系统与 AI 智能导购系统。可在自有环境管理选品、推广链接、订单归因与返利记录。本站提供软件、使用说明和演示，平台授权和订单数据来自使用方自行接入的渠道。
+
+## 开始使用
+
+- [产品首页](https://zhuangpengli.github.io/AgenticCPS-doc/)
+- [文档中心](https://zhuangpengli.github.io/AgenticCPS-doc/guide/)
+- [查看界面和演示入口](https://zhuangpengli.github.io/AgenticCPS-doc/community/showcase.html)
+- [首次推广操作指南](https://zhuangpengli.github.io/AgenticCPS-doc/guide/operations.html)
+- [私有化部署](https://zhuangpengli.github.io/AgenticCPS-doc/deploy/docker-compose.html)
+- [场景与选型](https://zhuangpengli.github.io/AgenticCPS-doc/cases/overview.html)
+- [常见问题](https://zhuangpengli.github.io/AgenticCPS-doc/deploy/faq.html)
+
+## 接入与运营
+
+- [平台与供应商能力矩阵](https://zhuangpengli.github.io/AgenticCPS-doc/platforms/overview.html) 按操作区分官方直连和第三方聚合。代码适配不表示合作、账号授权或实际验证通过。
+- [配置与检查](https://zhuangpengli.github.io/AgenticCPS-doc/platforms/onboarding-center.html)
+- [商品比价与转链](https://zhuangpengli.github.io/AgenticCPS-doc/features/goods-and-toolbox.html)
+- [活动与 AI 智能选品](https://zhuangpengli.github.io/AgenticCPS-doc/features/activity-and-selection.html)
+- [订单、归属与售后](https://zhuangpengli.github.io/AgenticCPS-doc/features/order-and-funds-safety.html) 预估返利、模拟结果和营销快照不能用于直接入账。
+- [分销规则与试算](https://zhuangpengli.github.io/AgenticCPS-doc/features/distributor-and-rebate.html)
+
+## 开发者
+
+- [接入指南](https://zhuangpengli.github.io/AgenticCPS-doc/developer/overview.html)
+- [商品、转链与订单接口](https://zhuangpengli.github.io/AgenticCPS-doc/developer/api.html) 区分内部管理、会员和授权服务端调用。
+- [CPX OpenAPI](https://zhuangpengli.github.io/AgenticCPS-doc/developer/cpx.html) 按接入约定签名，事件回传会写入数据。
+- [MCP 电商工具](https://zhuangpengli.github.io/AgenticCPS-doc/ai/mcp-server.html) 登记 25 项，不代表全部可用。AI 对话禁止操作资产，部署方必须排除资产写入工具。
+- [AI 安全边界](https://zhuangpengli.github.io/AgenticCPS-doc/ai/security-boundaries.html)
+- [版本变化](https://zhuangpengli.github.io/AgenticCPS-doc/guide/whats-new.html)
+- [业务源码](https://github.com/zhuangpengLI/AgenticCPS)
+
+## 版本与支持
+
+- [版本价格](https://zhuangpengli.github.io/AgenticCPS-doc/pricing.html) 商业授权版 888 元/年，永久买断和企业定制咨询报价。
+- [授权差异](https://zhuangpengli.github.io/AgenticCPS-doc/community/license.html#differences) 仓库 LICENSE 为 AGPL-3.0，README 与本站社区版商用说明存在差异，需向项目方核实。
+- [流量主扶持计划](https://zhuangpengli.github.io/AgenticCPS-doc/community/creator-program.html) 首期 10 位，入选并开通后免费试用一年，名额以项目方确认为准。
+- [联系项目方](https://zhuangpengli.github.io/AgenticCPS-doc/community/community.html)
+
+## 接入范围
+
+- 淘宝直连客户端支持搜索和活动。转链和订单查询需要选择具备该能力的其他通道。
+- 京东须核对自有订单或工具商代查模式。拼多多、唯品会和抖音均需核对授权范围与推广标识。
+- 美团、淘宝闪购和滴滴出行按具体业务线核实。滴滴活动转链不提供通用商品搜索。
+- 大淘客、好单库、订单侠、聚推客、穿山甲属于常用第三方通道。逐个平台、账号和场景验证，不承诺统一资质条件或免保证金。
+
+## 业务链路
+
+1. 商品搜索、活动同步和 AI 推荐用于选品。链接生成后核对实际落地页和推广位。
+2. 按租户、策略与时间窗口拉取订单。任务成功或返回空列表不能证明已收到真实订单。
+3. 会员归因应匹配可信服务端记录。证据不足时查询申领状态并复核，不按截图或模型输出修改余额。
+4. 结合联盟结算、退款和售后记录核对返利台账。文档试算器只用于理解规则。
+
+## 接口边界
+
+- 管理后台使用 /admin-api，受管理员权限控制。商城使用 /app-api，个人订单与转链按会员登录上下文处理。
+- /openapi 下按具体接口授权。CPX 事件使用签名请求头，X-Idempotency-Key 可选，重试应复用业务幂等键。公开文档不授予调用权限。
+- 外部 Agent 接入前核对运行时工具清单、身份与租户。25 项登记工具中，21 项只读、3 项涉及归因写入、1 项涉及资产写入。cps_create_token_exchange 存在提交路径，禁止绑定到 AI 对话或开放给 Agent。
+
+- 工具列表（25 个）：
+  - 商品搜索与深度分析：`cps_search_goods`、`cps_find_resonance_goods`、`cps_find_alternatives`、`cps_analyze_goods_detail`、`cps_compare_prices`
+  - 选品与决策建议：`cps_recommend_by_scene`、`cps_list_selection_themes`、`cps_recommend_from_selection_theme`、`cps_purchase_decision`、`cps_promotion_strategy_advice`
+  - 推广转链：`cps_generate_link`
+  - 订单、画像与返利查询：`cps_query_orders`、`cps_get_rebate_summary`、`cps_explain_rebate`、`cps_analyze_order_profile`、`cps_analyze_order_trend`
+  - 资产与生态兑换：`cps_get_rebate_balance`、`cps_query_exchange_status`、`cps_create_token_exchange`（`ASSET_WRITE`，禁止绑定至普通 AI 对话角色）
+  - CPX 任务与内容：`cpx_list_tasks`、`cpx_get_task_detail`、`cpx_generate_tracking_link`、`cpx_query_conversions`、`cpx_recommend_tasks_by_scene`、`cpx_search_articles`
+
+## 应用与部署
+
+- backend/qiji-server 是 Java 服务入口。frontend/admin-vue3 用于 PC 管理，frontend/mall-uniapp 用于会员商城和 H5，frontend/admin-uniapp 是独立移动管理工程。
+- 部署前核对 MySQL、Redis、平台和模型配置。新库初始化与存量升级采用不同脚本。
+- 对接 AgenticTokenHub 时，兑换由用户在专用页面确认，需单独核实两端授权与对账。AgenticCPS 不承担模型网关或 Token 主账本职责。
