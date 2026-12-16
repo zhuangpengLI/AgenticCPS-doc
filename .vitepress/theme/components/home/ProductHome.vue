@@ -201,7 +201,7 @@ const marks: Record<string, string> = {
             面向运营社群、公众号或内容账号的个人与团队。入选后免费试用一年，获得选品、转链和订单复盘指导。
           </p>
           <a class="action outline" :href="trial + '#apply'">查看条件与报名方式 <Icon name="arrow" /></a>
-          <a class="go" :href="url('/blog/')">看运营专栏 · 9 集短视频 <Icon name="arrow" /></a>
+          <a class="go" :href="url('/blog/')">看运营专栏 · 全三集 <Icon name="arrow" /></a>
         </div>
         <video
           controls

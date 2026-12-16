@@ -7,7 +7,7 @@ description: 选哪款、有没有券、明天还能不能买？把两家店的�
 import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
 </script>
 
-# 08 产品自带流量｜链接都发了，同事怎么又问了三遍？
+# 产品自带流量｜链接都发了，同事怎么又问了三遍？
 
 小夏刚把新杯子放到桌上，同事就凑过来。
 

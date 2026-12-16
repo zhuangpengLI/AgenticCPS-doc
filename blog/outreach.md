@@ -7,7 +7,7 @@ description: 一条背包测评下，读者都在问侧袋。借这条留言写�
 import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
 </script>
 
-# 07 主动获客｜给博主发了句“求合作”，然后就没下文了
+# 主动获客｜给博主发了句“求合作”，然后就没下文了
 
 假如你是个拍背包测评的博主。刚剪完片子，收件箱里躺着这么一条私信。
 

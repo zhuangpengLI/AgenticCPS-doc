@@ -7,7 +7,7 @@ description: 一张过期的券，值得在群里回两句。大家都看得到�
 import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
 </script>
 
-# 05 私域流量｜昨天 89 元，今天 99 元。群里有人问，你怎么回？
+# 私域流量｜昨天 89 元，今天 99 元。群里有人问，你怎么回？
 
 周二早上八点，小周把群里昨天那条保温杯消息翻出来，引用了一下。
 

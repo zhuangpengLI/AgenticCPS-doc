@@ -71,7 +71,7 @@ export const sections = [
   ]),
   group('更新日志', [['版本新特性', '/guide/whats-new']]),
   group('流量来了，然后呢？', [
-    ['运营专栏 · 九讲视频', '/blog/'],
+    ['运营专栏 · 三集视频', '/blog/'],
     ...traffic.map((item) => [item.number + ' ' + item.topic, item.path])
   ])
 ]

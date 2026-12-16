@@ -7,7 +7,7 @@ description: 五比七小，听起来没毛病。可背包里要塞进去的是�
 import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
 </script>
 
-# 09 AI 导购｜杯口 5 厘米，能放进 7 厘米的侧袋吗？
+# AI 导购｜杯口 5 厘米，能放进 7 厘米的侧袋吗？
 
 “可以放心买。这款杯口直径 5 厘米，您的背包侧袋能放下直径 7 厘米的水瓶，还有 2 厘米余量。”
 

@@ -7,7 +7,7 @@ description: 三只白杯子摆在一起，哪只好洗，哪只适合挤地铁�
 import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
 </script>
 
-# 03 货架流量｜轻巧杯、便携杯、随行杯，明早上班拿哪只？
+# 货架流量｜轻巧杯、便携杯、随行杯，明早上班拿哪只？
 
 想象一下，你进店买杯子，店员指着货架说，这只是轻巧款，这只是便携款，旁边那只是随行款。
 

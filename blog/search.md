@@ -7,7 +7,7 @@ description: 别人搜“百元内、能塞进通勤包的保温杯”，你整�
 import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
 </script>
 
-# 01 搜索流量｜百元内的杯子列了十款，她怎么还没挑出来？
+# 搜索流量｜百元内的杯子列了十款，她怎么还没挑出来？
 
 小周想换个保温杯。她在搜索框里打了这么一行字。
 

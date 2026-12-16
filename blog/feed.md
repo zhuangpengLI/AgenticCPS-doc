@@ -7,7 +7,7 @@ description: 视频里被反复看的片段，可能是你拍得最不清楚的�
 import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
 </script>
 
-# 02 推荐流量｜量杯子的两秒钟，大家怎么老往回倒？
+# 推荐流量｜量杯子的两秒钟，大家怎么老往回倒？
 
 你一手拎着早餐，一手去拔背包侧袋里的杯子。
 

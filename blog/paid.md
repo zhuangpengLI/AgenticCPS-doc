@@ -7,7 +7,7 @@ description: 当晚算，广告费刚好赚回来。月底再按一遍计算器�
 import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
 </script>
 
-# 06 付费流量｜花 100 元出了 20 单，月底怎么还差 25 元？
+# 付费流量｜花 100 元出了 20 单，月底怎么还差 25 元？
 
 晚上十一点，手机亮了一下。第 20 单。
 

@@ -1,15 +1,43 @@
-// One order for the series, its video playlist and document navigation.
+// The original article slugs remain valid entry points to their respective chapters.
 export const traffic = [
-  ['search', '搜索流量', '百元内的杯子列了十款，她怎么还没挑出来？', '她挑杯子有个要求，最好一只手就能从包里拔出来。这事儿，光看价格表还真答不上来。', 41],
-  ['feed', '推荐流量', '量杯子的两秒钟，大家怎么老往回倒？', '一条视频里，观众看了好几遍的镜头，恰好是最该重拍的那两秒。', 40],
-  ['shelf', '货架流量', '轻巧杯、便携杯、随行杯，明早上班拿哪只？', '给朋友看一张选品页截图，问他明天上班带哪只。看他第一句追问什么，你就知道该往图上补什么。', 40],
-  ['trust', '信任流量', '杯子都用三天了，返利怎么还没到？', '“没这单”和“有预估，没到账”，后台要查的地方不一样。', 44],
-  ['private', '私域流量', '昨天 89 元，今天 99 元。群里有人问，你怎么回？', '昨天的券，今天还领得到吗？先沿着群里的旧链接走一遍。', 43],
-  ['paid', '付费流量', '花 100 元出了 20 单，月底怎么还差 25 元？', '晚上一按计算器，广告费回来了。等月底再算，差了 25 元。', 41],
-  ['outreach', '主动获客', '给博主发了句“求合作”，然后就没下文了', '把“我们有上千款好物”换成一句跟她上条视频有关的话。', 40],
-  ['product', '产品自带流量', '链接都发了，同事怎么又问了三遍？', '同事点开商品页，发现规格和价格都对不上。链接前面加两句话，能省不少事。', 41],
-  ['agent', 'AI 导购', '杯口 5 厘米，能放进 7 厘米的侧袋吗？', '五比七小，听着挺有道理。可我们要塞进包里的是整个杯子。', 44]
-].map(([slug, topic, title, summary, seconds], i) => ({
-  slug, topic: String(topic), title, summary, seconds, number: String(i+1).padStart(2,'0'),
-  path: '/blog/' + slug
+  {
+    slug: 'discovery',
+    topic: '选题与拍摄',
+    duration: '04:52',
+    title: '一只拔不出来的杯子，怎么拍成有人看的视频？',
+    summary: '从小周的一句抱怨找选题，看两个杯子怎么拍对比，再试着给通勤博主写一封合作邀请。',
+    chapters: [
+      { label: '从搜索词找选题', start: 0, article: 'search' },
+      { label: '把取杯动作拍清楚', start: 96.45, article: 'feed' },
+      { label: '找博主一起试拍', start: 197.6, article: 'outreach' }
+    ]
+  },
+  {
+    slug: 'decision',
+    topic: '选品与比价',
+    duration: '04:28',
+    title: '同一只杯子，怎么有人买 89，有人买 99？',
+    summary: '先挑出适合上班带的杯子，再用两张尺寸图考考 AI，看看一张券怎么改变两家店的排名。',
+    chapters: [
+      { label: '在货架上选对规格', start: 0, article: 'shelf' },
+      { label: '给 AI 导购出道题', start: 88.25, article: 'agent' },
+      { label: '比完价，怎么发给朋友', start: 172.75, article: 'product' }
+    ]
+  },
+  {
+    slug: 'settlement',
+    topic: '返利与对账',
+    duration: '04:51',
+    title: '出了 20 单，月底怎么还差 25 元？',
+    summary: '昨天的券、今天的返利、月底的广告费，三笔钱分开算。最后换个返利金额，再算一次保本要几单。',
+    chapters: [
+      { label: '群里的券过期了', start: 0, article: 'private' },
+      { label: '返利到哪儿了', start: 85.05, article: 'trust' },
+      { label: '算清 100 元广告账', start: 151.4, article: 'paid' }
+    ]
+  }
+].map((item, i) => ({
+  ...item,
+  number: String(i + 1).padStart(2, '0'),
+  path: '/blog/' + item.slug
 }))

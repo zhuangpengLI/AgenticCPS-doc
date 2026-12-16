@@ -7,7 +7,7 @@ description: 粉丝问返利，最怕听到的就是“再等等”。订单没�
 import TrafficLesson from '../.vitepress/theme/components/TrafficLesson.vue'
 </script>
 
-# 04 信任流量｜杯子都用三天了，返利怎么还没到？
+# 信任流量｜杯子都用三天了，返利怎么还没到？
 
 “你上次推荐的那只杯子挺好用，放我包里刚刚好。对了，说好的返利呢？”
 
